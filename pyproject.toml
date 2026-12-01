@@ -1,0 +1,19 @@
+[project]
+name = "blindspot"
+version = "0.1.0"
+description = "BlindSpot: generate synthetic visual tasks with verifiable answers and evaluate multimodal AI models"
+requires-python = ">=3.10"
+dependencies = ["pillow>=10.1", "numpy>=1.26", "anthropic>=2.0", "openai>=2.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+blindspot = "blindspot.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["blindspot*"]
