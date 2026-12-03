@@ -102,6 +102,11 @@ def cmd_demo(args):
     print(f"report: {build_report(args.out)}")
 
 
+def cmd_ui(args):
+    from blindspot.web import serve
+    serve(args.host, args.port)
+
+
 def main(argv=None):
     _load_dotenv()
     p = argparse.ArgumentParser(prog="blindspot", description="BlindSpot")
@@ -141,6 +146,11 @@ def main(argv=None):
     d.add_argument("-n", type=int, default=40)
     d.add_argument("--seed", type=int, default=0)
     d.set_defaults(fn=cmd_demo)
+
+    u = sub.add_parser("ui", help="start the local browser UI")
+    u.add_argument("--host", default="127.0.0.1")
+    u.add_argument("--port", type=int, default=8000)
+    u.set_defaults(fn=cmd_ui)
 
     args = p.parse_args(argv)
     if getattr(args, "out", None) and Path(args.out).exists() and args.cmd in ("generate", "demo") \

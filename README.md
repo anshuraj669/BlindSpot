@@ -61,6 +61,10 @@ blindspot demo --out runs/demo               # offline: generate + baselines + r
 xdg-open runs/demo/report/index.html
 ```
 
+Start the minimal local UI with `python -m blindspot.cli ui` and open http://127.0.0.1:8000. It can generate a small run,
+evaluate an installed Ollama vision model, and open the resulting report. Ollama must be running locally;
+install a vision model first, for example `ollama pull llava`.
+
 With a model, put your keys in `.env` (copy `.env.example`; `blindspot` loads it automatically):
 
 ```bash
