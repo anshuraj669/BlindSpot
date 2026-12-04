@@ -8,6 +8,7 @@ evidence needed to answer stays visible at every level.
 from __future__ import annotations
 
 import io
+import math
 import random
 
 import numpy as np
@@ -21,15 +22,42 @@ DEGRADATION = {
 
 
 def apply(img: Image.Image, difficulty: dict, rng: random.Random, bg=(255, 255, 255)) -> Image.Image:
+    return apply_with_angle(img, difficulty, rng, bg)[0]
+
+
+def apply_with_angle(img: Image.Image, difficulty: dict, rng: random.Random,
+                     bg=(255, 255, 255)) -> tuple[Image.Image, float]:
+    """Like apply(), also returning the signed rotation (degrees, counter-clockwise) that was used,
+    so positions in the rendered image can be mapped into the final one (see map_box)."""
     img = img.convert("RGB")
     params = DEGRADATION.get(difficulty.get("degradation", "none"))
     if params:
         img = _degrade(img, params, rng)
     angle = difficulty.get("rotation", 0) or 0
+    signed = 0.0
     if angle:
         sign = rng.choice([-1, 1])
-        img = img.rotate(sign * angle, resample=Image.BICUBIC, expand=True, fillcolor=bg)
-    return img
+        signed = float(sign * angle)
+        img = img.rotate(signed, resample=Image.BICUBIC, expand=True, fillcolor=bg)
+    return img, signed
+
+
+def map_box(box, size: tuple[int, int], angle: float, final_size: tuple[int, int]) -> list[float]:
+    """Map a box (x0, y0, x1, y1) in the rendered image into the final image after a rotation by
+    `angle` degrees with expand=True, returned as fractions [0-1] of the final width/height."""
+    w, h = size
+    fw, fh = final_size
+    a = math.radians(angle)
+    cos, sin = math.cos(a), math.sin(a)
+    xs, ys = [], []
+    x0, y0, x1, y1 = box
+    for x, y in ((x0, y0), (x1, y0), (x0, y1), (x1, y1)):
+        dx, dy = x - w / 2, y - h / 2
+        # counter-clockwise on screen (y points down)
+        xs.append(cos * dx + sin * dy + fw / 2)
+        ys.append(-sin * dx + cos * dy + fh / 2)
+    clamp = lambda v: round(min(1.0, max(0.0, v)), 4)  # noqa: E731
+    return [clamp(min(xs) / fw), clamp(min(ys) / fh), clamp(max(xs) / fw), clamp(max(ys) / fh)]
 
 
 def _degrade(img: Image.Image, p: dict, rng: random.Random) -> Image.Image:

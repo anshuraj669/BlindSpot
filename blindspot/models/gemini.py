@@ -3,20 +3,39 @@
 from __future__ import annotations
 
 import os
+import re
+import time
 
-from .base import FatalModelError, Model, ModelError, ModelResponse
+from .base import SYSTEM_PROMPT as SYSTEM, FatalModelError, Model, ModelError, ModelResponse
 
-SYSTEM = ("You are being evaluated on reading images precisely. Look carefully at the image, "
-         "think as needed, then give your final answer in the requested format.")
+RETRY_CODES = {408, 429, 500, 502, 503, 504}
+
+
+def _error_text(exc) -> str:
+    return f"{getattr(exc, 'message', '')} {getattr(exc, 'details', '')} {exc}"
+
+
+def _is_daily_quota(exc) -> bool:
+    """Free-tier daily quotas (e.g. GenerateRequestsPerDayPerProjectPerModel-FreeTier) won't reset mid-run."""
+    return "perday" in _error_text(exc).lower().replace("_", "")
+
+
+def _retry_delay(exc, attempt: int) -> float:
+    """The server's suggested wait ("retry in 12.5s" / retryDelay: '12s'), else exponential backoff."""
+    m = re.search(r"retry(?:Delay['\"]?\s*[:=]\s*['\"]?| in )(\d+(?:\.\d+)?)s", _error_text(exc))
+    return min(60.0, float(m.group(1)) + 1) if m else min(60.0, 2.0 * 2 ** attempt)
 
 
 class GeminiModel(Model):
     DEFAULT_MODEL = "gemini-3.8-flash"
 
-    def __init__(self, model: str | None = None, max_output_tokens: int = 16000):
+    def __init__(self, model: str | None = None, max_output_tokens: int = 16000, attempts: int = 5,
+                 sleep=time.sleep):
         self.model = model or os.environ.get("GEMINI_MODEL") or self.DEFAULT_MODEL
         self.name = self.model
         self.max_output_tokens = max_output_tokens
+        self.attempts = attempts      # rate limits and transient server errors are retried
+        self._sleep = sleep
         self._client = None
 
     @property
@@ -39,27 +58,31 @@ class GeminiModel(Model):
         if image_png is not None:
             contents.append(types.Part.from_bytes(data=image_png, mime_type="image/png"))
         contents.append(prompt)
-        try:
-            response = self.client.models.generate_content(
-                model=self.model,
-                contents=contents,
-                config=types.GenerateContentConfig(
-                    system_instruction=SYSTEM,
-                    max_output_tokens=self.max_output_tokens,
-                ),
-            )
-        except errors.APIError as exc:
-            code = getattr(exc, "code", None)
-            message = getattr(exc, "message", str(exc))
-            if code in (401, 403):
-                raise FatalModelError("authentication or permission failed: check GEMINI_API_KEY and model access") from exc
-            if code == 404:
-                raise FatalModelError(f"Gemini model not found or unavailable to this key: {self.model}") from exc
-            if code == 429:
-                raise ModelError("Gemini rate limit reached") from exc
-            raise ModelError(f"Gemini API error {code}: {message}") from exc
-        except (TimeoutError, OSError) as exc:
-            raise ModelError(f"Gemini connection error: {exc}") from exc
+        config = types.GenerateContentConfig(system_instruction=SYSTEM, max_output_tokens=self.max_output_tokens)
+        for attempt in range(self.attempts):
+            try:
+                response = self.client.models.generate_content(model=self.model, contents=contents, config=config)
+                break
+            except errors.APIError as exc:
+                code = getattr(exc, "code", None)
+                message = getattr(exc, "message", str(exc))
+                if code in (401, 403):
+                    raise FatalModelError("authentication or permission failed: check GEMINI_API_KEY and model access") from exc
+                if code == 404:
+                    raise FatalModelError(f"Gemini model not found or unavailable to this key: {self.model}") from exc
+                if code == 429 and _is_daily_quota(exc):
+                    raise FatalModelError(f"daily free-tier quota used up for {self.model}; re-run later (only "
+                                          "missing tasks are retried) or choose another Gemini model") from exc
+                if code not in RETRY_CODES:
+                    raise ModelError(f"Gemini API error {code}: {message}") from exc
+                if attempt == self.attempts - 1:
+                    what = "rate limit reached" if code == 429 else f"API error {code}: {message}"
+                    raise ModelError(f"Gemini {what} (after {self.attempts} attempts)") from exc
+                self._sleep(_retry_delay(exc, attempt))
+            except (TimeoutError, OSError) as exc:
+                if attempt == self.attempts - 1:
+                    raise ModelError(f"Gemini connection error: {exc}") from exc
+                self._sleep(_retry_delay(exc, attempt))
 
         text = response.text or ""
         if not text.strip():

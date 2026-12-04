@@ -82,6 +82,12 @@ class Family(ABC):
     def questions(self, scene: dict, rng: random.Random) -> list[Question]:
         """Questions whose answers are computed from the scene data alone."""
 
+    def target_box(self, scene: dict, question: Question, render: RenderResult):
+        """Optional: the box (x0, y0, x1, y1) in the rendered image (before degradation) holding the
+        evidence a question is about, e.g. the gauge or table row it names. Used by the grounding
+        probe ("where did you look?"). Return None when a question has no single location."""
+        return None
+
     def verify(self, scene: dict, render: RenderResult) -> list[Check]:
         """Independent pixel-level checks that the image shows what the scene
         data says. Should not reuse the drawing code path."""

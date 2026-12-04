@@ -4,6 +4,7 @@ const families = [
   ["tables", "Invoices & tables", "Cell lookup, row alignment, totals", "<rect x='4' y='5' width='16' height='14' rx='2'/><path d='M4 10h16M10 10v9M15 10v9'/>"] ,
   ["shelves", "Retail shelves", "Product counts and empty slots", "<path d='M4 5h16M4 12h16M4 19h16'/><rect x='6' y='7' width='3' height='4' rx='1'/><rect x='12' y='7' width='4' height='4' rx='1'/><rect x='8' y='14' width='4' height='4' rx='1'/><rect x='15' y='14' width='3' height='4' rx='1'/>"] ,
   ["gridmaps", "Warehouse maps", "Coordinates, routes and obstacles", "<rect x='4' y='4' width='16' height='16' rx='2'/><path d='M9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16'/><path d='m6.5 17 3-3 3 1 4-5 2 1'/>"] ,
+  ["receipts", "Scanned receipts", "Totals, tax, stamps and stains", "<path d='M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L6 21z'/><path d='M9 8h6M9 12h6M9 16h4'/>"] ,
   ["diagrams", "Network diagrams", "Connections, arrows and link paths", "<circle cx='6' cy='7' r='2'/><circle cx='18' cy='6' r='2'/><circle cx='12' cy='18' r='2'/><path d='m8 7 8-1M7 9l4 7M17 8l-4 8'/>"] ,
 ];
 document.getElementById("families-grid").innerHTML = families.map(([id, title, desc, icon]) => `<div class="family-pill" title="${desc}"><span class="family-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${icon}</svg></span><span class="family-info"><strong>${title}</strong><span>${desc}</span></span><span class="family-arrow" aria-hidden="true">↗</span></div>`).join("");
@@ -37,6 +38,15 @@ const out = document.getElementById("output");
 const scenesEl = document.getElementById("scenes");
 const sceneEstimate = document.getElementById("scene-estimate");
 const familyEstimate = document.getElementById("family-estimate");
+const seedEl = document.getElementById("seed");
+const baselineEl = document.getElementById("opt-baseline");
+const textOnlyEl = document.getElementById("opt-textonly");
+const deeperEl = document.getElementById("opt-deeper");
+const progressEl = document.getElementById("progress");
+const progressPhase = document.getElementById("progress-phase");
+const progressCount = document.getElementById("progress-count");
+const progressBar = document.getElementById("progress-bar");
+const MAX_SCENES = 30;
 let providerState = null;
 
 function setStatus(type, title, detail = "") {
@@ -48,8 +58,8 @@ function setStatus(type, title, detail = "") {
   statusEl.append(dot, copy);
 }
 function updateEstimate() {
-  const n = Math.min(6, Math.max(1, Number(scenesEl.value) || 1));
-  sceneEstimate.textContent = `${n} scene${n === 1 ? "" : "s"}`; familyEstimate.textContent = `${n} of 6`;
+  const n = Math.min(MAX_SCENES, Math.max(1, Number(scenesEl.value) || 1));
+  sceneEstimate.textContent = `${n} scene${n === 1 ? "" : "s"}`; familyEstimate.textContent = `${Math.min(n, families.length)} of ${families.length}`;
 }
 function canRun() {
   if (!providerState) return false;
@@ -83,7 +93,10 @@ function updateProviderView() {
 }
 function updateModels() {
   modelEl.replaceChildren();
-  for (const name of providerState.ollama.models) { const option = new Option(name, name); modelEl.append(option); }
+  const vision = new Set(providerState.ollama.vision || providerState.ollama.models);
+  for (const name of providerState.ollama.models) {
+    const option = new Option(vision.has(name) ? name : `${name} (cannot read images)`, name); modelEl.append(option);
+  }
   if (!providerState.ollama.models.length) modelEl.append(new Option("No local models installed", ""));
 }
 async function refreshStatus() {
@@ -98,7 +111,29 @@ async function refreshStatus() {
 providerEl.addEventListener("change", () => { const info = providerState?.providers[providerEl.value]; if (providerEl.value !== "ollama" && info) modelId.value = info.default_model; updateProviderView(); });
 modelEl.addEventListener("change", updateProviderView); modelId.addEventListener("input", updateProviderView);
 scenesEl.addEventListener("input", updateEstimate);
-scenesEl.addEventListener("change", () => { scenesEl.value = Math.min(6, Math.max(1, Number(scenesEl.value) || 1)); updateEstimate(); });
+scenesEl.addEventListener("change", () => { scenesEl.value = Math.min(MAX_SCENES, Math.max(1, Number(scenesEl.value) || 1)); updateEstimate(); });
+
+function showProgress(state) {
+  progressEl.classList.remove("hidden");
+  progressPhase.textContent = state.phase || "Starting…";
+  if (state.total) {
+    const pct = Math.round(100 * state.done / state.total), scored = state.done - (state.errors || 0);
+    const acc = scored ? ` · ${Math.round(100 * state.correct / scored)}% correct so far` : "";
+    const errs = state.errors ? ` · ${state.errors} error${state.errors === 1 ? "" : "s"}` : "";
+    progressCount.textContent = `${state.done} / ${state.total}${acc}${errs}`;
+    progressBar.classList.remove("indeterminate"); progressBar.style.width = `${pct}%`;
+  } else { progressCount.textContent = ""; progressBar.style.width = ""; progressBar.classList.add("indeterminate"); }
+}
+function startPolling(job) {
+  let stopped = false;
+  (async function poll() {
+    while (!stopped) {
+      try { const r = await fetch(`/api/progress?job=${job}`); if (r.ok) { const state = await r.json(); if (!stopped && state.phase !== "waiting") showProgress(state); } } catch (_) {}
+      await new Promise((resolve) => setTimeout(resolve, 700));
+    }
+  })();
+  return () => { stopped = true; };
+}
 
 function addReportLink(url, runDir) {
   const link = document.createElement("a"); link.href = url; link.target = "_blank"; link.rel = "noopener"; link.textContent = "Open evaluation report ↗";
@@ -110,19 +145,26 @@ function showError(message, reportUrl = "", runDir = "") {
 }
 runEl.addEventListener("click", async () => {
   const scenes = Number(scenesEl.value);
-  if (!Number.isInteger(scenes) || scenes < 1 || scenes > 6) { scenesEl.setCustomValidity("Choose between 1 and 6 scenes."); scenesEl.reportValidity(); return; }
-  scenesEl.setCustomValidity(""); if (!canRun()) return updateProviderView();
+  if (!Number.isInteger(scenes) || scenes < 1 || scenes > MAX_SCENES) { scenesEl.setCustomValidity(`Choose between 1 and ${MAX_SCENES} scenes.`); scenesEl.reportValidity(); return; }
+  scenesEl.setCustomValidity("");
+  const seedText = seedEl.value.trim(), seed = seedText === "" ? null : Number(seedText);
+  if (seed !== null && (!Number.isInteger(seed) || seed < 0 || seed > 2147483647)) { seedEl.setCustomValidity("Use a whole number from 0 to 2147483647, or leave it blank."); seedEl.reportValidity(); return; }
+  seedEl.setCustomValidity(""); if (!canRun()) return updateProviderView();
+  const job = (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`.replace(".", ""));
   const provider = providerEl.value, model = provider === "ollama" ? modelEl.value : modelId.value.trim();
   runEl.disabled = true; runEl.classList.add("loading"); btnText.textContent = "Running evaluation…"; btnIcon.classList.add("hidden"); btnSpinner.classList.remove("hidden");
   out.textContent = "Generating verified tasks and evaluating the selected model. This can take a few minutes.";
+  showProgress({ phase: "Starting…" }); const stopPolling = startPolling(job);
   try {
-    const response = await fetch("/api/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ provider, model, scenes }) });
+    const response = await fetch("/api/run", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ provider, model, scenes, seed, job, baseline: baselineEl.checked, text_only: textOnlyEl.checked, deeper: deeperEl.checked }) });
     const result = await response.json(); if (!response.ok) throw Error(result.error || "Run could not start");
     if (result.error) return showError(result.error, result.report_url, result.run_dir);
     out.replaceChildren(); const title = document.createElement("div"); title.className = "result-state"; title.textContent = "Evaluation complete";
     const detail = document.createElement("div"); detail.textContent = result.summary || "Your report is ready to view."; out.append(title, detail);
+    if (result.seed !== undefined) { const seedNote = document.createElement("div"); seedNote.className = "run-path"; seedNote.textContent = `Seed ${result.seed}: enter it above to test another model on the same pictures.`; out.append(seedNote); }
     if (result.report_url) addReportLink(result.report_url, result.run_dir);
   } catch (error) { showError(error.message); }
-  finally { runEl.classList.remove("loading"); btnText.textContent = "Run evaluation"; btnIcon.classList.remove("hidden"); btnSpinner.classList.add("hidden"); updateProviderView(); }
+  finally { stopPolling(); progressEl.classList.add("hidden"); runEl.classList.remove("loading"); btnText.textContent = "Run evaluation"; btnIcon.classList.remove("hidden"); btnSpinner.classList.add("hidden"); updateProviderView(); }
 });
 updateEstimate(); refreshStatus();

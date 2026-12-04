@@ -146,6 +146,7 @@ class Gauges(Family):
             answer=UNKNOWN if g["occluded"] else bool(g["in_red"]), answer_type="boolean",
             margin=margin, min_margin=1.0,
             skills=["reasoning.zone"] + (["abstention"] if g["occluded"] else []),
+            meta={"gauge": g["label"]},
         ))
 
         g = pick(0.3)
@@ -156,6 +157,7 @@ class Gauges(Family):
             answer=UNKNOWN if g["occluded"] else round(g["max"] - g["value"], 6), answer_type="number",
             tolerance=g["minor_step"] / 2, domain=(0, g["max"] - g["min"]),
             skills=["perception.read_value", "reasoning.arithmetic"] + (["abstention"] if g["occluded"] else []),
+            meta={"gauge": g["label"]},
         ))
 
         convertible = [x for x in gs if x["unit"] in CONVERSIONS]
@@ -172,6 +174,7 @@ class Gauges(Family):
                 tolerance=round(g["minor_step"] / 2 * abs(slope) + 0.05, 6), domain=tuple(ends),
                 skills=["perception.read_value", "reasoning.unit_conversion"]
                 + (["abstention"] if g["occluded"] else []),
+                meta={"gauge": g["label"]},
             ))
 
         if len(gs) >= 2:
@@ -195,6 +198,15 @@ class Gauges(Family):
                 + (["abstention"] if occluded else []),
             ))
         return qs
+
+    def target_box(self, scene, question, render):
+        label = question.meta.get("gauge")
+        if label is None:
+            return None
+        i = [g["label"] for g in scene["gauges"]].index(label)
+        m = render.meta["gauges"][i]
+        (cx, cy), r = m["center"], m["radius"]
+        return (cx - r * 1.1, cy - r * 1.1, cx + r * 1.1, cy + r + 52)   # dial plus its name plate
 
     # --------------------------------------------------------------- render
     def render(self, scene: dict, style_rng: random.Random) -> RenderResult:

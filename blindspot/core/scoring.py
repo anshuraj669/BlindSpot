@@ -27,16 +27,59 @@ def format_hint(task: dict) -> str:
     raise ValueError(t)
 
 
-def build_prompt(task: dict, text_only: bool = False) -> str:
-    lines = []
+PROMPT_STYLES = 3   # style 0 is the standard prompt; 1 and 2 ask the same thing in other words
+
+
+def build_prompt(task: dict, text_only: bool = False, style: int = 0, grounding: bool = False) -> str:
+    """style 1/2 reword the same request (robustness probe: a model that reads the image shouldn't
+    change its answer). grounding adds "where did you look?" as a LOCATION line."""
+    hint = format_hint(task)
+    unknown = "If the image does not contain enough information to answer, give: ANSWER: unknown"
+    if style == 1:
+        lines = ["Look at the image and answer this question.", f"Question: {task['text']}", hint]
+        if not text_only:
+            lines.append("Answer unknown if the image doesn't show enough to tell.")
+        lines.append("Put your final answer on the last line, written as  ANSWER: <answer>")
+    elif style == 2:
+        lines = [f"Task: {hint}", "", task["text"], ""]
+        if not text_only:
+            lines.append("(Reply ANSWER: unknown when the answer can't be read from the image.)")
+        lines.append("Required last line -> ANSWER: <your answer>")
+    else:
+        lines = [task["text"], "", hint]
+        if not text_only:
+            lines.append(unknown)
+        lines.append("End your reply with exactly one line of the form:  ANSWER: <your answer>")
     if text_only:
         # Text-only probe: is the task guessable without the image?
-        lines.append("No image is available. Give your best guess anyway.")
-    lines += [task["text"], "", format_hint(task)]
-    if not text_only:
-        lines.append("If the image does not contain enough information to answer, give: ANSWER: unknown")
-    lines.append("End your reply with exactly one line of the form:  ANSWER: <your answer>")
+        lines.insert(0, "No image is available. Give your best guess anyway.")
+    if grounding and not text_only:
+        lines.insert(-1, "Also say where in the image you found the information, as the position of its centre "
+                         "in percent of the image width and height (0,0 = top-left corner, 100,100 = bottom-right), "
+                         "on a line of the form:  LOCATION: <x>, <y>")
     return "\n".join(lines)
+
+
+_LOC_RE = re.compile(r"LOCATION\s*[:：]\s*\(?\s*(?:x\s*=\s*)?(-?\d+(?:\.\d+)?)\s*%?\s*[,;\s]\s*(?:y\s*=\s*)?"
+                     r"(-?\d+(?:\.\d+)?)", re.IGNORECASE)
+
+
+def extract_location(raw: str | None) -> tuple[float, float] | None:
+    """(x, y) as fractions 0-1 from a 'LOCATION: 40, 65' line, or None."""
+    m = _LOC_RE.findall(raw or "")
+    if not m:
+        return None
+    x, y = (float(v) for v in m[-1])
+    return x / 100, y / 100
+
+
+def grounding_hit(task: dict, raw: str | None, slack: float = 0.03) -> bool | None:
+    """Did the model point inside the evidence box? None if it gave no location."""
+    loc = extract_location(raw)
+    if loc is None or not task.get("target_box"):
+        return None
+    x0, y0, x1, y1 = task["target_box"]
+    return x0 - slack <= loc[0] <= x1 + slack and y0 - slack <= loc[1] <= y1 + slack
 
 
 def extract_answer(raw: str) -> str | None:

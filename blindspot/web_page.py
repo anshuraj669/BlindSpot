@@ -35,13 +35,114 @@ footer{border-color:rgba(87,97,112,.16);color:#828a94}footer span:last-child{col
 @media(max-width:420px){main{padding:14px 12px}.top-tag{font-size:8px;letter-spacing:.02em}.hero h1{font-size:28px}.run-layout{gap:10px}}
 </style><style>
 .output a{display:inline-flex;align-items:center;gap:7px;margin-top:9px;padding:7px 11px;border:1px solid rgba(119,104,180,.24);border-radius:10px;color:#59478f;background:rgba(255,255,255,.82);box-shadow:0 3px 10px rgba(61,53,89,.09);font-weight:700;text-decoration:none;transition:background .16s,color .16s,box-shadow .16s}.output a:hover{color:#3f306f;background:#fff;box-shadow:0 5px 14px rgba(61,53,89,.17);text-decoration:underline;text-underline-offset:3px}
+.run-options{display:grid;gap:10px;margin:18px 0 4px}.check{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:0;font-weight:500;cursor:pointer}.check input{width:16px;height:16px;accent-color:#79aaff;margin:0}.check .help{margin:0;flex-basis:100%;padding-left:24px}
+.progress{margin:16px 0 4px;padding:12px 14px;border:1px solid rgba(119,104,180,.22);border-radius:12px;background:rgba(255,255,255,.5)}.progress-row{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin-bottom:8px}.progress-row #progress-count{color:var(--text);font-variant-numeric:tabular-nums}.progress-track{height:8px;border-radius:99px;background:rgba(80,90,110,.14);overflow:hidden}.progress-bar{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#79aaff,#68e0c1);transition:width .4s}.progress-bar.indeterminate{width:35%;animation:slide 1.2s ease-in-out infinite}@keyframes slide{0%{margin-left:-35%}100%{margin-left:100%}}
 </style></head><body><main>
-<div class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12s3.2-6 9-6 9 6 9 6-3.2 6-9 6-9-6-9-6Z"/><circle cx="12" cy="12" r="2.6"/><path d="m4 4 16 16" opacity=".55"/></svg></span>BLINDSPOT</div><div class="top-tag">Vision evaluation studio</div></div>
+<div class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12s3.2-6 9-6 9 6 9 6-3.2 6-9 6-9-6-9-6Z"/><circle cx="12" cy="12" r="2.6"/><path d="m4 4 16 16" opacity=".55"/></svg></span>BLINDSPOT</div><div class="top-tag"><a href="/challenge" style="color:inherit">Challenge mode</a> · <a href="/leaderboard" style="color:inherit">Leaderboard</a></div></div>
 <section class="hero" aria-labelledby="page-title"><div class="eyebrow">See what models miss</div><h1 id="page-title"><span>Measure vision.</span><br>Find the blind spots.</h1><p>Generate verified visual tasks, evaluate a local or cloud model, and get a clear report on where it succeeds and where it struggles.</p></section>
 <div class="workspace"><section class="glass setup" aria-labelledby="setup-title"><div class="section-heading"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M9 7V5a3 3 0 0 1 6 0v2M8 12h.01M16 12h.01M9 16h6"/></svg></span><div><h2 id="setup-title">Evaluation setup</h2><p>Choose a local or cloud model and set the test size.</p></div></div>
 <div id="status" class="status" role="status" aria-live="polite"><span class="dot"></span><span><span class="status-copy">Checking providers…</span></span></div><div class="field"><div class="field-row"><label for="model">Vision model</label><span class="field-hint">Select a provider below</span></div><select id="model" aria-describedby="model-help"><option value="">Loading models…</option></select><p id="model-help" class="help">Choose Ollama, Claude, or OpenAI in the provider selector.</p></div>
-<div class="divider"></div><div class="run-layout"><div class="field"><div class="field-row"><label for="scenes">Scenes in this run</label><span class="field-hint">1–6 scenes</span></div><input id="scenes" type="number" min="1" max="6" value="2" aria-describedby="scenes-help"><p id="scenes-help" class="help">Each scene comes from one picture family and includes several questions. Larger runs cycle through more of the six families.</p></div><button id="run" class="btn" disabled><span id="btn-spinner" class="spinner hidden" aria-hidden="true"></span><svg id="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg><span id="btn-text">Run evaluation</span></button></div>
-<div class="estimate"><span>Families covered <strong id="family-estimate">2 of 6</strong></span><span>Run includes <strong id="scene-estimate">2 scenes</strong></span><span>Output <strong>HTML report</strong></span></div><div id="output" class="output" aria-live="polite"></div></section>
-<aside class="glass families" aria-labelledby="families-title"><div class="section-heading"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span><div><h2 id="families-title">Task families</h2><p>Six ways to put vision to the test.</p></div></div><div class="family-list" id="families-grid"></div><p class="family-count">Every task is checked against its visual ground truth.</p></aside></div>
+<div class="divider"></div><div class="run-layout"><div class="field"><div class="field-row"><label for="scenes">Scenes in this run</label><span class="field-hint">1–30 scenes</span></div><input id="scenes" type="number" min="1" max="30" value="6" aria-describedby="scenes-help"><p id="scenes-help" class="help">Each scene comes from one picture family and includes several questions. Seven or more scenes cover all seven families.</p></div><button id="run" class="btn" disabled><span id="btn-spinner" class="spinner hidden" aria-hidden="true"></span><svg id="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg><span id="btn-text">Run evaluation</span></button></div>
+<div class="run-options"><div class="field"><div class="field-row"><label for="seed">Seed</label><span class="field-hint">Blank = new pictures</span></div><input id="seed" type="number" min="0" max="2147483647" step="1" placeholder="Random" aria-describedby="seed-help"><p id="seed-help" class="help">Reuse a seed to test another model on exactly the same pictures.</p></div>
+<label class="check"><input id="opt-baseline" type="checkbox" checked> Random-guess baseline <span class="help">the score a model gets by guessing; instant</span></label>
+<label class="check"><input id="opt-textonly" type="checkbox"> Text-only check <span class="help">asks again without the picture, to show the questions need it; doubles the run time</span></label>
+<label class="check"><input id="opt-deeper" type="checkbox"> Deeper checks <span class="help">draws each scene in two styles, rewords every question twice and asks where the model looked; about 5× the run time</span></label></div>
+<div id="progress" class="progress hidden" aria-live="polite"><div class="progress-row"><span id="progress-phase">Starting…</span><span id="progress-count"></span></div><div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div></div>
+<div class="estimate"><span>Families covered <strong id="family-estimate">6 of 7</strong></span><span>Run includes <strong id="scene-estimate">2 scenes</strong></span><span>Output <strong>HTML report</strong></span></div><div id="output" class="output" aria-live="polite"></div></section>
+<aside class="glass families" aria-labelledby="families-title"><div class="section-heading"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span><div><h2 id="families-title">Task families</h2><p>Seven ways to put vision to the test.</p></div></div><div class="family-list" id="families-grid"></div><p class="family-count">Every task is checked against its visual ground truth.</p></aside></div>
 <footer class="footer"><span>BlindSpot · Innodata Frontier AI Hackathon</span><span>Local runs stay on this computer · cloud providers receive generated images</span></footer></main>
 <script src="/app.js"></script></body></html>'''
+
+
+# ---------------------------------------------------------------- live challenge page
+_HEAD = PAGE[:PAGE.index("<body")].replace("<title>BlindSpot — Vision evaluation studio</title>",
+                                           "<title>BlindSpot — Can you beat the model?</title>")
+
+CHALLENGE_PAGE = _HEAD + r'''<body><main>
+<style>
+.ch-grid .glass{padding:24px}.ch-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px}@media(max-width:900px){.ch-grid{grid-template-columns:1fr}}
+.ch-img{width:100%;max-height:560px;object-fit:contain;border-radius:14px;background:#0d1526;display:block;min-height:260px}
+.ch-q{font-size:19px;font-weight:650;margin:4px 0 6px;line-height:1.4}.ch-choices{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.ch-choices button,.ch-row button{padding:10px 16px;border-radius:11px;border:1px solid rgba(119,104,180,.3);background:rgba(255,255,255,.75);font:inherit;font-weight:600;cursor:pointer;color:#30343b}
+.ch-choices button:hover,.ch-row button:hover{background:#fff;border-color:rgba(119,104,180,.7)}.ch-row{display:flex;gap:8px;margin:14px 0}
+.ch-row input{flex:1;height:46px;padding:0 14px;border-radius:11px;border:1px solid rgba(119,104,180,.3);font:inherit}
+.score{display:flex;gap:12px;margin:10px 0 4px}.score div{flex:1;text-align:center;padding:12px;border-radius:14px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.9)}
+.score b{display:block;font-size:30px;line-height:1.1}.verdict{display:grid;gap:8px;margin-top:14px}.verdict div{padding:11px 14px;border-radius:12px;background:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.9)}
+.good{color:#238760;font-weight:700}.badv{color:#bf555b;font-weight:700}.nav{display:flex;gap:14px;font-size:13px}.nav a{color:#776aa8;font-weight:650;text-decoration:none}
+details.reply{font-size:12px;color:#68707b}details.reply pre{white-space:pre-wrap;max-height:180px;overflow:auto}
+</style>
+<div class="topbar"><div class="brand">BLINDSPOT · CHALLENGE</div><div class="nav"><a href="/">Evaluation studio</a><a href="/leaderboard">Leaderboard</a></div></div>
+<section class="hero"><div class="eyebrow">Human vs model</div><h1 id="page-title"><span>Can you beat</span><br>the model?</h1>
+<p>A brand-new picture and question every round, with a verified answer. Answer it yourself, then see what the model says.</p></section>
+<div class="ch-grid"><section class="glass"><img id="img" class="ch-img" alt="challenge picture"><p class="help" id="family"></p></section>
+<section class="glass"><div class="field"><div class="field-row"><label for="model">Opponent</label></div><select id="model"><option>Loading models…</option></select></div>
+<div class="score"><div>You<b id="you">0</b></div><div>Model<b id="them">0</b></div><div>Rounds<b id="rounds">0</b></div></div>
+<p class="ch-q" id="question">Press “New picture” to start.</p><p class="help" id="hint"></p><div id="answer"></div><div id="verdict" class="verdict"></div>
+<button id="next" class="btn">New picture</button></section></div>
+<footer class="footer"><span>BlindSpot · every answer is computed from the scene data, never judged by an AI</span></footer></main>
+<script>
+const $ = (id) => document.getElementById(id);
+let current = null, busy = false;
+const tally = JSON.parse(localStorage.getItem("bs-tally") || '{"you":0,"them":0,"rounds":0}');
+function showTally() { $("you").textContent = tally.you; $("them").textContent = tally.them; $("rounds").textContent = tally.rounds; }
+async function post(url, body) {
+  const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const data = await r.json(); if (!r.ok || data.error) throw Error(data.error || `request failed (${r.status})`); return data;
+}
+async function loadModels() {
+  const s = await (await fetch("/api/status")).json(), sel = $("model"); sel.replaceChildren();
+  for (const m of (s.ollama.vision || s.ollama.models)) sel.append(new Option(`${m} · local`, `ollama|${m}`));
+  const g = s.providers.gemini; if (g && g.configured) sel.append(new Option(`${g.default_model} · Gemini`, `gemini|${g.default_model}`));
+  if (!sel.options.length) sel.append(new Option("No model available: start Ollama or add GEMINI_API_KEY", ""));
+}
+function answerButtons(c) {
+  const box = $("answer"); box.replaceChildren();
+  const send = (v) => submit(v);
+  if (c.answer_type === "boolean" || c.answer_type === "choice") {
+    const row = document.createElement("div"); row.className = "ch-choices";
+    for (const v of (c.answer_type === "boolean" ? ["yes", "no"] : c.choices).concat(["unknown"])) {
+      const b = document.createElement("button"); b.textContent = v; b.onclick = () => send(v); row.append(b);
+    }
+    box.append(row);
+  } else {
+    const row = document.createElement("div"); row.className = "ch-row";
+    const inp = document.createElement("input"); inp.inputMode = "decimal"; inp.placeholder = "Your answer (a number)";
+    const go = document.createElement("button"); go.textContent = "Answer"; go.onclick = () => inp.value.trim() && send(inp.value.trim());
+    const unk = document.createElement("button"); unk.textContent = "unknown"; unk.onclick = () => send("unknown");
+    inp.onkeydown = (e) => { if (e.key === "Enter" && inp.value.trim()) send(inp.value.trim()); };
+    row.append(inp, go, unk); box.append(row); inp.focus();
+  }
+}
+async function next() {
+  if (busy) return; busy = true; $("verdict").replaceChildren(); $("answer").replaceChildren();
+  $("question").textContent = "Drawing a new picture and checking it…"; $("hint").textContent = "";
+  try {
+    current = await post("/api/challenge/new", {});
+    $("img").src = current.image_url; $("family").textContent = current.family;
+    $("question").textContent = current.question; $("hint").textContent = current.hint; answerButtons(current);
+  } catch (e) { $("question").textContent = e.message; } finally { busy = false; }
+}
+function line(label, text, ok) {
+  const d = document.createElement("div"); const s = document.createElement("span");
+  s.className = ok === undefined ? "" : ok ? "good" : "badv"; s.textContent = text;
+  d.append(`${label}: `, s); return d;
+}
+async function submit(value) {
+  if (busy || !current) return; const [provider, model] = ($("model").value || "|").split("|");
+  busy = true; $("answer").replaceChildren(); const v = $("verdict"); v.replaceChildren(line("You said", value), line("Model", "thinking…"));
+  try {
+    const r = await post("/api/challenge/answer", { id: current.id, answer: value, provider, model });
+    v.replaceChildren(line("Right answer", r.correct_answer + (r.tolerance ? ` (± ${r.tolerance})` : "")),
+                      line("You", `${r.human.answer} ${r.human.correct ? "✓" : "✗"}`, r.human.correct));
+    if (r.model.error) v.append(line("Model", r.model.error, false));
+    else {
+      v.append(line(`Model (${r.model.name}, ${r.model.seconds}s)`, `${r.model.answer ?? "no answer"} ${r.model.correct ? "✓" : "✗"}`, r.model.correct));
+      const d = document.createElement("details"); d.className = "reply"; const sm = document.createElement("summary"); sm.textContent = "Model's full reply";
+      const pre = document.createElement("pre"); pre.textContent = r.model.reply; d.append(sm, pre); v.append(d);
+      tally.them += r.model.correct ? 1 : 0;
+    }
+    tally.you += r.human.correct ? 1 : 0; tally.rounds += 1; localStorage.setItem("bs-tally", JSON.stringify(tally)); showTally();
+  } catch (e) { v.replaceChildren(line("Error", e.message, false)); } finally { busy = false; }
+}
+$("next").onclick = next; showTally(); loadModels();
+</script></body></html>'''

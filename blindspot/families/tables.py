@@ -93,13 +93,14 @@ class Tables(Family):
             qtype="lookup_price", text=f"On this {doc}, what is the unit price of {rows[i]['item']}?",
             answer=UNKNOWN if i == red else rows[i]["price"], answer_type="number", tolerance=0.01,
             domain=(0, MAX_PRICE), skills=["perception.ocr_table", "reasoning.lookup"] + (hidden if i == red else []),
+            meta={"row": i},
         ))
 
         i = rng.randrange(n)
         qs.append(Question(
             qtype="lookup_qty", text=f"What quantity of {rows[i]['item']} is listed on this {doc}?",
             answer=rows[i]["qty"], answer_type="integer", domain=(0, MAX_QTY),
-            skills=["perception.ocr_table", "reasoning.lookup"],
+            skills=["perception.ocr_table", "reasoning.lookup"], meta={"row": i},
         ))
 
         order = sorted(range(n), key=lambda j: rows[j]["total"])
@@ -137,6 +138,14 @@ class Tables(Family):
             skills=["perception.ocr_table", "reasoning.comparison"],
         ))
         return qs
+
+    def target_box(self, scene, question, render):
+        row = question.meta.get("row")
+        if row is None:
+            return None
+        y0, y1 = render.meta["row_bands"][row]
+        edges = render.meta["col_edges"]
+        return (edges[0], y0, edges[-1], y1)
 
     # --------------------------------------------------------------- render
     def _columns(self, scene: dict) -> list[tuple[str, str, int, str]]:

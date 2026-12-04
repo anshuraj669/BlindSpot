@@ -6,10 +6,8 @@ import base64
 
 import anthropic
 
-from .base import FatalModelError, Model, ModelError, ModelResponse
+from .base import SYSTEM_PROMPT as SYSTEM, FatalModelError, Model, ModelError, ModelResponse
 
-SYSTEM = ("You are being evaluated on reading images precisely. Look carefully at the image, "
-          "think as needed, then give your final answer in the requested format.")
 
 
 class ClaudeModel(Model):

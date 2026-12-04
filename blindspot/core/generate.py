@@ -42,6 +42,10 @@ class GenerateConfig:
     variants: int = 1                     # renders per scene with different styles
     overrides: dict = field(default_factory=dict)   # fix difficulty axes, e.g. {"rotation": 0}
     sweep: str | None = None              # vary one axis evenly, hold others easiest
+    # Targeted generation (used by `blindspot export`): an explicit list of (family, difficulty) scenes,
+    # keeping only the listed question types per family. When set, families/n_scenes/sweep are ignored.
+    plan: list | None = None
+    keep_qtypes: dict | None = None
 
 
 def _rng(seed: int, balance_key: tuple | None) -> random.Random:
@@ -61,7 +65,9 @@ def render_variant(fam: Family, scene: dict, scene_seed: int, variant: int, diff
     style_rng = random.Random(derive_seed(scene_seed, "style", variant, attempt))
     rr = fam.render(scene, style_rng)
     bg = rr.meta.get("background", (255, 255, 255))
-    final = augment.apply(rr.image, difficulty, random.Random(derive_seed(scene_seed, "augment", variant)), bg=tuple(bg))
+    final, angle = augment.apply_with_angle(rr.image, difficulty,
+                                            random.Random(derive_seed(scene_seed, "augment", variant)), bg=tuple(bg))
+    rr.meta["_final_angle"] = angle
     return rr, final
 
 
@@ -84,18 +90,25 @@ def _difficulty(fam: Family, cfg: GenerateConfig, idx: int, rng: random.Random) 
 def generate(cfg: GenerateConfig, out_dir: str | Path, log=print) -> dict:
     out = Path(out_dir)
     (out / "scenes").mkdir(parents=True, exist_ok=True)
+    if cfg.plan:
+        cfg.families = sorted({name for name, _ in cfg.plan})
+        cfg.n_scenes = len(cfg.plan)
     fams = [get_family(n) for n in cfg.families]
+    by_name = {f.name: f for f in fams}
     tasks, rejected = [], []
     per_family_idx = {f.name: 0 for f in fams}
     t0 = time.time()
 
     for i in range(cfg.n_scenes):
-        fam = fams[i % len(fams)]
+        fam = by_name[cfg.plan[i][0]] if cfg.plan else fams[i % len(fams)]
         fidx = per_family_idx[fam.name]
         per_family_idx[fam.name] += 1
         scene_id = f"{fam.name}-{fidx:05d}"
         scene_seed = derive_seed(cfg.seed, fam.name, fidx)
-        difficulty = _difficulty(fam, cfg, fidx, random.Random(derive_seed(scene_seed, "difficulty")))
+        if cfg.plan:
+            difficulty = {**fam.default_difficulty(), **cfg.plan[i][1]}
+        else:
+            difficulty = _difficulty(fam, cfg, fidx, random.Random(derive_seed(scene_seed, "difficulty")))
         balance_key = (cfg.seed, fam.name, fidx)
         scene, questions = build_scene(fam, scene_seed, difficulty, balance_key)
 
@@ -136,11 +149,15 @@ def generate(cfg: GenerateConfig, out_dir: str | Path, log=print) -> dict:
                 continue
             img_rel = f"scenes/{scene_id}/v{v}.png"
             final.save(out / img_rel)
+            keep = (cfg.keep_qtypes or {}).get(fam.name)
             for k, q in enumerate(questions):
-                if not q_ok[k]:
+                if not q_ok[k] or (keep is not None and q.qtype not in keep):
                     continue
                 d = q.to_dict()
                 d.pop("meta", None)
+                box = fam.target_box(scene, q, rr)
+                if box is not None:
+                    d["target_box"] = augment.map_box(box, rr.image.size, rr.meta["_final_angle"], final.size)
                 tasks.append({
                     "task_id": f"{scene_id}-v{v}-q{k}",
                     "item_id": f"{scene_id}-q{k}",
@@ -163,7 +180,8 @@ def generate(cfg: GenerateConfig, out_dir: str | Path, log=print) -> dict:
         "generator": "blindspot", "generator_version": __version__,
         "created": time.strftime("%Y-%m-%dT%H:%M:%S"),
         "config": {"families": cfg.families, "n_scenes": cfg.n_scenes, "seed": cfg.seed,
-                   "variants": cfg.variants, "overrides": cfg.overrides, "sweep": cfg.sweep},
+                   "variants": cfg.variants, "overrides": cfg.overrides, "sweep": cfg.sweep,
+                   "targeted": bool(cfg.plan), "keep_qtypes": {k: sorted(v) for k, v in (cfg.keep_qtypes or {}).items()}},
         "families": {f.name: {"version": f.version, "title": f.title, "application": f.application,
                               "why_errors_matter": f.why_errors_matter, "axes": f.all_axes()} for f in fams},
         "counts": {"scenes": cfg.n_scenes, "tasks": len(tasks), "rejections": len(rejected)},

@@ -6,7 +6,8 @@
     openai:<model-id>           -> a specific OpenAI model
     gemini                      -> Gemini Flash (default)
     gemini:<model-id>           -> a specific Gemini model
-    ollama:<model-id>           -> a local Ollama model (e.g. llava)
+    ollama                      -> first installed Ollama vision model (or $OLLAMA_MODEL)
+    ollama:<model-id>           -> a specific local Ollama model (e.g. qwen2.5vl:7b)
     random                      -> random-guess baseline (no API)
     oracle                      -> returns the reference answer (pipeline self-test)
 

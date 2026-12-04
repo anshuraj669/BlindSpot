@@ -89,3 +89,51 @@ def test_gemini_requires_api_key(monkeypatch):
 
     with pytest.raises(FatalModelError, match="GEMINI_API_KEY"):
         GeminiModel().answer("question", None, {})
+
+
+def _flaky_client(errors_then_ok, response):
+    calls = []
+
+    def generate_content(**kwargs):
+        calls.append(kwargs)
+        if len(calls) <= len(errors_then_ok):
+            raise errors_then_ok[len(calls) - 1]
+        return response
+    return SimpleNamespace(models=SimpleNamespace(generate_content=generate_content)), calls
+
+
+def test_gemini_retries_rate_limits_and_server_errors(monkeypatch):
+    api_error = install_fake_genai(monkeypatch, SimpleNamespace())
+    ok = SimpleNamespace(text="ANSWER: 7", usage_metadata=None, candidates=[])
+    client, calls = _flaky_client([api_error(429, "Please retry in 3.2s."), api_error(503, "overloaded")], ok)
+    waits = []
+    model = GeminiModel(model="gemini-test", sleep=waits.append)
+    model._client = client
+
+    assert model.answer("q", None, {}).text == "ANSWER: 7"
+    assert len(calls) == 3
+    assert waits[0] == pytest.approx(4.2)        # the server's suggested delay (+1s)
+    assert waits[1] > 0                          # exponential backoff otherwise
+
+
+def test_gemini_daily_quota_stops_the_run_without_retrying(monkeypatch):
+    api_error = install_fake_genai(monkeypatch, SimpleNamespace())
+    daily = api_error(429, "Quota exceeded: GenerateRequestsPerDayPerProjectPerModel-FreeTier")
+    client, calls = _flaky_client([daily] * 5, None)
+    model = GeminiModel(model="gemini-test", sleep=lambda s: pytest.fail("must not wait"))
+    model._client = client
+
+    with pytest.raises(FatalModelError, match="daily free-tier quota"):
+        model.answer("q", None, {})
+    assert len(calls) == 1
+
+
+def test_gemini_gives_up_after_the_last_attempt(monkeypatch):
+    api_error = install_fake_genai(monkeypatch, SimpleNamespace())
+    client, calls = _flaky_client([api_error(429, "slow down")] * 9, None)
+    model = GeminiModel(model="gemini-test", attempts=3, sleep=lambda s: None)
+    model._client = client
+
+    with pytest.raises(ModelError, match="rate limit reached .after 3 attempts") as exc:
+        model.answer("q", None, {})
+    assert not isinstance(exc.value, FatalModelError) and len(calls) == 3
