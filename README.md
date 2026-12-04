@@ -61,21 +61,25 @@ blindspot demo --out runs/demo               # offline: generate + baselines + r
 xdg-open runs/demo/report/index.html
 ```
 
-Start the minimal local UI with `python -m blindspot.cli ui` and open http://127.0.0.1:8000. It can generate a small run,
-evaluate an installed Ollama vision model, and open the resulting report. Ollama must be running locally;
-install a vision model first, for example `ollama pull llava`.
+Start the local UI with `python -m blindspot.cli ui` and open http://127.0.0.1:8000. From the page you can choose an installed
+Ollama model or run Claude / OpenAI / Gemini with the API keys configured below, set the scene count, and open the resulting report.
+Ollama must be running locally; install a vision model first, for example `ollama pull llava`. For cloud models, the local
+server reads the keys from `.env`; the browser only receives whether a key is present, never its value. Restart the UI after
+changing `.env`. Cloud evaluations send the generated images and questions to the selected provider.
 
 With a model, put your keys in `.env` (copy `.env.example`; `blindspot` loads it automatically):
 
 ```bash
 ANTHROPIC_API_KEY=...        # Claude
 OPENAI_API_KEY=...           # OpenAI (GPT)
+GEMINI_API_KEY=...           # Google Gemini
 ```
 
 ```bash
 blindspot generate -n 120 --seed 42 --variants 2 --out runs/v1        # all six families
 blindspot eval runs/v1 --model claude --model random --limit 200      # Claude Opus 5.5 + random baseline
 blindspot eval runs/v1 --model openai --limit 200                     # OpenAI gpt-5.5 on the same tasks
+blindspot eval runs/v1 --model gemini --limit 200                     # Google Gemini Flash on the same tasks
 blindspot eval runs/v1 --model claude --text-only --limit 100         # does the task need the image?
 blindspot report runs/v1
 ```
@@ -151,5 +155,9 @@ and image.
   instructions and prompt as Claude. It defaults to `gpt-5.5` (override with `openai:<model-id>` or
   `OPENAI_MODEL`); `--effort` maps to the reasoning effort. Refusals and truncated replies are
   recorded as errors and excluded from accuracy, as for Claude.
+* The Gemini adapter (`blindspot/models/gemini.py`) uses Google's Gen AI SDK and defaults to
+  `gemini-3.8-flash` (override with `gemini:<model-id>` or `GEMINI_MODEL`). Configure
+  `GEMINI_API_KEY` in `.env`; key presence is shown in the local UI, and actual access is checked
+  when a run starts.
 * Failed API calls are recorded as errors and excluded from accuracy, not counted as wrong.
   Re-running `blindspot eval` resumes and retries only missing or failed tasks.
