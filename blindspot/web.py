@@ -38,7 +38,7 @@ a{color:#1769aa}.muted{font-size:14px;color:#657382}
 </main><script>
 const statusEl=document.querySelector('#status'), modelEl=document.querySelector('#model'), runEl=document.querySelector('#run'), out=document.querySelector('#output');
 async function refresh(){try{const r=await fetch('/api/status');const d=await r.json();statusEl.textContent=d.available?`Ollama connected at ${d.host} · ${d.models.length} model(s) found`:`Ollama unavailable at ${d.host}. Start the Ollama app, then refresh this page.`;modelEl.innerHTML='';for(const m of d.models){const o=document.createElement('option');o.value=m;o.textContent=m;modelEl.append(o)}if(!d.models.length){const o=document.createElement('option');o.value='';o.textContent='No models found';modelEl.append(o)}runEl.disabled=!d.models.length}catch(e){statusEl.textContent='Could not check Ollama: '+e;runEl.disabled=true}}
-runEl.addEventListener('click',async()=>{runEl.disabled=true;out.textContent='Generating tasks and running the local model…';try{const r=await fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:modelEl.value,scenes:Number(document.querySelector('#scenes').value)})});const d=await r.json();if(!r.ok)throw Error(d.error||'Run failed');out.innerHTML=`Finished. <a href="${d.report_url}" target="_blank">Open report</a><br>Run files: ${d.run_dir}<br>${d.summary}`}catch(e){out.textContent='Run failed: '+e.message}finally{runEl.disabled=false}});refresh();
+runEl.addEventListener('click',async()=>{runEl.disabled=true;out.textContent='Generating tasks and running the local model…';try{const r=await fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:modelEl.value,scenes:Number(document.querySelector('#scenes').value)})});const d=await r.json();if(!r.ok)throw Error(d.error||'Run failed');out.replaceChildren();const status=document.createElement('span');status.textContent=d.warning?'Report generated with an evaluation issue: '+d.warning:'Finished.';const link=document.createElement('a');link.href=d.report_url;link.target='_blank';link.textContent='Open report';out.append(status,document.createElement('br'),link,document.createElement('br'),document.createTextNode('Run files: '+d.run_dir),document.createElement('br'),document.createTextNode(d.summary||''))}catch(e){out.textContent='Run failed: '+e.message}finally{runEl.disabled=false}});refresh();
 </script></body></html>'''
 
 
@@ -103,10 +103,23 @@ class Handler(BaseHTTPRequestHandler):
             stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
             run_dir = Path("runs") / f"ui-{stamp}"
             generate(GenerateConfig(families=[f.name for f in list_families()], n_scenes=scenes, seed=0), run_dir)
-            result_path = run_eval(run_dir, make_model(f"ollama:{model_name}"), workers=1)
+            # Make the generated scene data immediately reportable, even if a
+            # fatal model error interrupts evaluation before any answer is saved.
             report = build_report(run_dir)
+            result_path = None
+            warning = None
+            try:
+                result_path = run_eval(run_dir, make_model(f"ollama:{model_name}"), workers=1)
+            except (Exception, SystemExit) as exc:
+                warning = str(exc) or exc.__class__.__name__
+            try:
+                report = build_report(run_dir)
+            except Exception as exc:
+                warning = (warning + "; " if warning else "") + f"report refresh failed: {exc}"
+            summary = (f"Evaluation results: {result_path.as_posix()}" if result_path
+                       else "No evaluation result file was completed.")
             self._json(200, {"run_dir": run_dir.as_posix(), "report_url": "/" + report.as_posix(),
-                             "summary": f"Evaluation results: {result_path.as_posix()}"})
+                             "summary": summary, "warning": warning})
         except Exception as exc:
             self._json(400, {"error": str(exc)})
 
