@@ -4,6 +4,8 @@
     claude:claude-sonnet-5-5    -> a specific Claude model
     openai                      -> OpenAI default (gpt-5.5, or $OPENAI_MODEL)
     openai:<model-id>           -> a specific OpenAI model
+    gemini                      -> Gemini Flash (default)
+    gemini:<model-id>           -> a specific Gemini model
     ollama:<model-id>           -> a local Ollama model (e.g. llava)
     random                      -> random-guess baseline (no API)
     oracle                      -> returns the reference answer (pipeline self-test)
@@ -27,6 +29,11 @@ def _openai(model_id: str | None, **opts) -> Model:
     return OpenAIModel(model=model_id, **opts)
 
 
+def _gemini(model_id: str | None, **opts) -> Model:
+    from .gemini import GeminiModel  # lazy: keep other providers usable without Gemini SDK imports
+    return GeminiModel(model=model_id, **opts)
+
+
 def _ollama(model_id: str | None, **opts) -> Model:
     from .ollama import OllamaModel
     return OllamaModel(model=model_id, **opts)
@@ -35,6 +42,7 @@ def _ollama(model_id: str | None, **opts) -> Model:
 PROVIDERS = {
     "claude": _claude,
     "openai": _openai,
+    "gemini": _gemini,
     "ollama": _ollama,
     "random": lambda model_id, **o: RandomModel(seed=int(model_id or 0)),
     "oracle": lambda model_id, **o: OracleModel(),
