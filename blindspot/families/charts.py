@@ -92,6 +92,7 @@ class Charts(Family):
     def questions(self, scene: dict, rng: random.Random) -> list[Question]:
         cats, vals, grid = scene["categories"], scene["values"], scene["grid_step"]
         item = "month" if scene["chart_type"] == "line" else "category"
+        items = "months" if scene["chart_type"] == "line" else "categories"
         read_skill = "perception.ocr_label" if scene["show_labels"] else "perception.axis_interpolation"
         trunc = ["reasoning.misleading_axis"] if scene["truncated"] else []
         span = (scene["y_min"], scene["y_max"])
@@ -129,7 +130,7 @@ class Charts(Family):
 
         t = rng.choice(scene["thresholds"])
         qs.append(Question(
-            qtype="count_above", text=f"How many {item}s have a value greater than {fmt_num(t)}?",
+            qtype="count_above", text=f"How many {items} have a value greater than {fmt_num(t)}?",
             answer=sum(v > t for v in vals), answer_type="integer", domain=(0, len(cats)),
             margin=min(abs(v - t) for v in vals) / grid, min_margin=0.3,
             skills=["counting", "reasoning.threshold"],

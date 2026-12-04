@@ -74,17 +74,17 @@ def test_cloud_provider_run_uses_selected_model_and_scene_count(
     monkeypatch.chdir(tmp_path)
     monkeypatch.setenv(env_key, "test-key")
     monkeypatch.setattr(web, "list_families", lambda: [type("Family", (), {"name": "gauges"})()])
-    generated, evaluated, constructed = {}, {}, {}
+    generated, evaluated, constructed = {}, [], []
 
     def fake_generate(config, run_dir):
         generated.update(config=config, run_dir=run_dir)
 
     def fake_model(spec, **options):
-        constructed.update(spec=spec, options=options)
-        return object()
+        constructed.append({"spec": spec, "options": options})
+        return spec
 
     def fake_eval(run_dir, model_obj, **options):
-        evaluated.update(run_dir=run_dir, model=model_obj, options=options)
+        evaluated.append({"model": model_obj, "options": options})
         return Path("results") / "selected.jsonl"
 
     def fake_report(run_dir):
@@ -98,18 +98,23 @@ def test_cloud_provider_run_uses_selected_model_and_scene_count(
     monkeypatch.setattr(web, "run_eval", fake_eval)
     monkeypatch.setattr(web, "build_report", fake_report)
 
-    status, response_body = invoke_ui("POST", "/api/run", {"provider": provider, "model": model, "scenes": 1})
+    status, response_body = invoke_ui("POST", "/api/run", {"provider": provider, "model": model, "scenes": 1,
+                                                           "seed": 1234, "text_only": True})
     result = json.loads(response_body)
 
     assert status == 200
     assert generated["config"].n_scenes == 1
     assert generated["config"].families == ["gauges"]
-    assert constructed["spec"] == f"{prefix}{model}"
+    assert generated["config"].seed == 1234 and result["seed"] == 1234
+    assert [c["spec"] for c in constructed] == [f"{prefix}{model}", "random"]
     if provider in ("claude", "openai"):
-        assert constructed["options"]["effort"] == "medium"
+        assert constructed[0]["options"]["effort"] == "medium"
     else:
-        assert constructed["options"] == {}
-    assert evaluated["options"] == {"workers": 1}
+        assert constructed[0]["options"] == {}
+    # the model, then the random baseline, then the model again without the image
+    assert [e["model"] for e in evaluated] == [f"{prefix}{model}", "random", f"{prefix}{model}"]
+    assert evaluated[0]["options"]["workers"] == 1 and "text_only" not in evaluated[0]["options"]
+    assert evaluated[2]["options"]["text_only"] is True
     assert result["report_url"].endswith("/report/index.html")
     assert result["error"] is None
 
@@ -171,3 +176,60 @@ def test_invalid_origin_is_rejected(monkeypatch):
 
     assert status == 403
     assert "local BlindSpot page" in result["error"]
+
+
+def _fake_pipeline(monkeypatch, tmp_path, run_eval):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(web, "list_families", lambda: [type("Family", (), {"name": "gauges"})()])
+    monkeypatch.setattr(web, "ollama_status", lambda: {"available": True, "host": "local",
+                                                       "models": ["vis:1"], "vision": ["vis:1"]})
+    seeds = []
+    monkeypatch.setattr(web, "generate", lambda config, run_dir: seeds.append(config.seed))
+    monkeypatch.setattr(web, "make_model", lambda spec, **options: spec)
+    monkeypatch.setattr(web, "run_eval", run_eval)
+
+    def fake_report(run_dir):
+        report = Path(run_dir) / "report" / "index.html"
+        report.parent.mkdir(parents=True, exist_ok=True)
+        report.write_text("<html>report</html>")
+        return report
+
+    monkeypatch.setattr(web, "build_report", fake_report)
+    return seeds
+
+
+def test_blank_seed_gives_new_pictures_each_run_and_baseline_can_be_skipped(monkeypatch, tmp_path):
+    models = []
+    seeds = _fake_pipeline(monkeypatch, tmp_path, lambda run_dir, model, **o: models.append(model) or Path("r.jsonl"))
+    for _ in range(2):
+        status, body = invoke_ui("POST", "/api/run", {"provider": "ollama", "model": "vis:1", "scenes": 1,
+                                                      "baseline": False})
+        assert status == 200 and json.loads(body)["error"] is None
+    assert len(set(seeds)) == 2           # no fixed seed: different pictures each time
+    assert models == ["ollama:vis:1", "ollama:vis:1"]   # no baseline, no text-only
+
+
+def test_scene_limit_and_bad_seed_are_rejected(monkeypatch, tmp_path):
+    _fake_pipeline(monkeypatch, tmp_path, lambda *a, **o: pytest.fail("should not run"))
+    status, body = invoke_ui("POST", "/api/run", {"provider": "ollama", "model": "vis:1", "scenes": web.MAX_SCENES + 1})
+    assert status == 400 and str(web.MAX_SCENES) in json.loads(body)["error"]
+    status, body = invoke_ui("POST", "/api/run", {"provider": "ollama", "model": "vis:1", "scenes": 1, "seed": -5})
+    assert status == 400 and "Seed" in json.loads(body)["error"]
+
+
+def test_progress_is_reported_while_a_run_is_in_flight(monkeypatch, tmp_path):
+    seen = []
+
+    def fake_eval(run_dir, model, on_progress=None, **o):
+        on_progress(3, 10, 2, 1)
+        status, body = invoke_ui("GET", "/api/progress?job=job-1")
+        seen.append(json.loads(body))
+        return Path("r.jsonl")
+
+    _fake_pipeline(monkeypatch, tmp_path, fake_eval)
+    invoke_ui("POST", "/api/run", {"provider": "ollama", "model": "vis:1", "scenes": 1, "job": "job-1",
+                                   "baseline": False})
+    assert seen[0]["done"] == 3 and seen[0]["total"] == 10 and seen[0]["correct"] == 2 and seen[0]["errors"] == 1
+    assert seen[0]["phase"].startswith("Evaluating ollama:vis:1")
+    status, body = invoke_ui("GET", "/api/progress?job=job-1")
+    assert json.loads(body)["phase"] == "Finished"

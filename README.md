@@ -6,7 +6,7 @@
 
 A generic engine that generates synthetic images, questions and **verifiable reference
 answers**, then evaluates multimodal AI models and shows where they fail.
-Image types plug in as small "families". Six are included:
+Image types plug in as small "families". Seven are included:
 
 | Family | Real-world use | Skills tested | Pixel verifier |
 |---|---|---|---|
@@ -16,10 +16,33 @@ Image types plug in as small "families". Six are included:
 | `shelves` – retail shelf audit | Shelf cameras and store robots | counting, legend matching, empty slots, honesty (promo sign) | per-slot colour classification |
 | `gridmaps` – warehouse floor maps | Robot route planning, facility maps | grid coordinates, shortest path, reachability | per-cell classification + path recomputed from pixels |
 | `diagrams` – service / network diagrams | Reading architecture and data-flow diagrams | line tracing, arrow direction, hops, hub detection | link tracing, phantom-line and arrowhead checks |
+| `receipts` – scanned shop receipts | Expense reports, accounts-payable automation | totals, tax, line lookup, counting, PAID stamps, honesty (coffee stain over the total) | ink on every printed line, stamp-colour scan, stain opacity |
 
 Why errors matter: a misread gauge is a missed alarm; a misread invoice is a wrong payment; a miscounted
 shelf is a missed restock; a misread map sends a robot into a rack; a missed link in a diagram gives the
-wrong blast radius in an outage. Every family also gets the generic blur / noise / glare / rotation knobs.
+wrong blast radius in an outage; a misread receipt is a wrong reimbursement. Every family also gets the generic
+blur / noise / glare / rotation knobs.
+
+## What the report tells you
+
+Beyond accuracy per picture type and skill (each with a 95% confidence range), the report explains **why** and
+**where** a model fails:
+
+* **Key findings** at the top, in plain sentences.
+* **Why it was wrong**: mistakes sorted into near misses, far misses, wrong picks, guessing when the answer is
+  hidden, and so on; **systematic bias** ("reads gauges 30 units too high, in the same direction every time");
+  repeated confusions; a yes/no lean.
+* **Where it breaks**: accuracy against every difficulty setting (rotation, blur, number of items…), steepest
+  drop first. `--sweep AXIS` gives a clean curve.
+* **Same picture, different style**: with `--variants 2`, every scene is drawn twice with identical data; the
+  report shows side by side where the model was right on one and wrong on the other.
+* **Does the wording matter?** (`eval --robustness`): the same question in three wordings.
+* **Did it look in the right place?** (`eval --grounding`): for questions about one gauge, table row or receipt
+  line, the model also says where it looked, separating *misreading* from *looking in the wrong place*.
+* A **one-page summary** (`report/summary.html`, `blindspot report RUN --pdf` for a PDF) for submissions.
+
+And it closes the loop: `blindspot export` turns a model's failures into **new, verified training data** of
+exactly the kinds of task it failed.
 
 ## How it works
 
@@ -61,9 +84,11 @@ blindspot demo --out runs/demo               # offline: generate + baselines + r
 xdg-open runs/demo/report/index.html
 ```
 
-Start the local UI with `python -m blindspot.cli ui` and open http://127.0.0.1:8000. From the page you can choose an installed
-Ollama model or run Claude / OpenAI / Gemini with the API keys configured below, set the scene count, and open the resulting report.
-Ollama must be running locally; install a vision model first, for example `ollama pull llava`. For cloud models, the local
+Start the local UI with `blindspot ui` and open http://127.0.0.1:8000. From the page you can choose an installed
+Ollama model or run Claude / OpenAI / Gemini with the API keys configured below, set the scene count (1–30) and a seed
+(blank = new pictures; reuse a seed to test another model on the same pictures), add the random-guess baseline and the
+text-only check, follow progress live, and open the resulting report.
+Ollama must be running locally; install a vision model first, for example `ollama pull qwen2.5vl:7b`. For cloud models, the local
 server reads the keys from `.env`; the browser only receives whether a key is present, never its value. Restart the UI after
 changing `.env`. Cloud evaluations send the generated images and questions to the selected provider.
 
@@ -83,6 +108,37 @@ blindspot eval runs/v1 --model gemini --limit 200                     # Google G
 blindspot eval runs/v1 --model claude --text-only --limit 100         # does the task need the image?
 blindspot report runs/v1
 ```
+
+### Free models only
+
+```bash
+blindspot compare runs/free -n 30          # every installed Ollama vision model + Gemini (if GEMINI_API_KEY is set),
+                                           # random baseline and text-only probe, on the same tasks, in one report
+blindspot eval runs/v1 --model ollama      # the first installed Ollama vision model
+blindspot eval runs/v1 --model ollama:qwen2.5vl:7b --workers 1
+```
+
+`compare` never uses Claude or OpenAI. Gemini's free tier allows about 20 requests a day per model, so Gemini gets
+`--gemini-limit` tasks (default 20); a used-up daily quota stops that model only and the rest of the comparison continues.
+`--limit N` (in `eval` and `compare`) takes N tasks spread evenly across families, the same ones every time.
+
+### From failures to training data, and a leaderboard
+
+```bash
+blindspot export runs/real --model ollama:qwen2.5vl:7b -n 300 --out runs/qwen-train
+blindspot leaderboard runs                 # runs/leaderboard.html: every model, every run, ranked
+blindspot report runs/real --pdf           # also print the one-page summary to summary.pdf (needs Chrome)
+```
+
+`export` reads which picture types, question types and difficulty settings the model got wrong, then
+generates **new** scenes (a different seed, so nothing overlaps the test) with those settings, keeping only
+the failed question types, in proportion to how often each was failed. The folder is a normal task set
+(`blindspot eval runs/qwen-train ...` measures progress on it) plus `train.jsonl`: one chat-format example
+per question (system prompt, image + question, `ANSWER: ...`), ready for vision fine-tuning.
+
+In the UI (`blindspot ui`), **Challenge mode** (`/challenge`) shows a fresh picture and question; you answer,
+then the model answers the same question and both are scored. **Leaderboard** (`/leaderboard`) is linked at
+the top. The *Deeper checks* option adds two picture styles, reworded questions and the grounding question.
 
 Other useful commands:
 
@@ -136,6 +192,7 @@ class Floorplans(Family):
     def questions(self, scene, rng): ...               # list[Question], answers from the data
     def render(self, scene, style_rng): ...            # RenderResult(image, meta)
     def verify(self, scene, render): ...               # independent pixel checks (optional, recommended)
+    def target_box(self, scene, question, render): ... # where the evidence is, for --grounding (optional)
 ```
 
 Generation, degradation, validation, evaluation and reporting work unchanged.
@@ -159,5 +216,10 @@ and image.
   `gemini-3.8-flash` (override with `gemini:<model-id>` or `GEMINI_MODEL`). Configure
   `GEMINI_API_KEY` in `.env`; key presence is shown in the local UI, and actual access is checked
   when a run starts.
+* Every provider gets the same system prompt (`SYSTEM_PROMPT` in `blindspot/models/base.py`), so scores are comparable.
+* Gemini rate limits and temporary server errors are retried (using the server's suggested wait); a used-up daily
+  free-tier quota stops the run with a clear message instead of failing every remaining task.
 * Failed API calls are recorded as errors and excluded from accuracy, not counted as wrong.
   Re-running `blindspot eval` resumes and retries only missing or failed tasks.
+* The report starts with **key findings** and shows a 95% confidence range (Wilson interval) for every score; groups
+  with fewer than 10 questions are faded in charts and left out of the findings.

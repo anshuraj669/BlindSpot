@@ -4,6 +4,11 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 
 
+# One system prompt for every provider, so models are compared under identical instructions.
+SYSTEM_PROMPT = ("You are being evaluated on reading images precisely. Look carefully at the image, "
+                 "think as needed, then give your final answer in the requested format.")
+
+
 class ModelError(Exception):
     """A request failed (network, rate limit, refusal...). The task is recorded
     as an error and excluded from accuracy, not silently scored as wrong."""
