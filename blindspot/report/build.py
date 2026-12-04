@@ -169,7 +169,7 @@ def build_report(run_dir: str | Path, max_failures: int = 24) -> Path:
     out = run_dir / "report"
     out.mkdir(exist_ok=True)
     (out / "summary.json").write_text(json.dumps(
-        {"manifest": manifest, **{k: v for k, v in metrics.items()}}, indent=2, default=str))
+        {"manifest": manifest, **{k: v for k, v in metrics.items()}}, indent=2, default=str), encoding="utf-8")
 
     image_runs = {k: v for k, v in metrics["runs"].items() if not v["text_only"]}
     text_runs = {k: v for k, v in metrics["runs"].items() if v["text_only"]}
@@ -269,7 +269,7 @@ def build_report(run_dir: str | Path, max_failures: int = 24) -> Path:
 
     parts.append('<p style="margin-top:30px"><a href="tasks.html">Browse all tasks →</a></p></main>')
     page = f"<!doctype html><html><head><meta charset=utf-8><title>BlindSpot report</title><style>{CSS}</style></head><body>{''.join(parts)}</body></html>"
-    (out / "index.html").write_text(page)
+    (out / "index.html").write_text(page, encoding="utf-8")
     _build_task_browser(run_dir, tasks, metrics, out)
     return out / "index.html"
 
@@ -302,4 +302,4 @@ f.onchange=apply;q.oninput=apply;</script>"""
             f"<div class=filters><select id=fam><option value=''>all families</option>{opts}</select>"
             f"<input id=q placeholder='search text, qtype, answer…' size=40></div>"
             f"<div class=gallery>{''.join(tiles)}</div><p><a href='index.html'>← report</a></p></main>{script}</body></html>")
-    (out / "tasks.html").write_text(page)
+    (out / "tasks.html").write_text(page, encoding="utf-8")
