@@ -60,6 +60,8 @@ def cmd_generate(args):
     print(f"generating {cfg.n_scenes} scenes -> {args.out}")
     m = generate(cfg, args.out)
     print(json.dumps(m["counts"]))
+    from blindspot.report.build import build_report
+    print(f"report: {build_report(args.out)}")
     bad = [b for b in m["dataset_checks"]["answer_balance"] if not b["ok"]]
     for b in bad:
         print(f"  warning: {b['family']}/{b['qtype']} answers imbalanced ({b['most_common']} = {b['share']:.0%})")

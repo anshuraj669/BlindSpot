@@ -45,8 +45,12 @@ def compute(run_dir: Path) -> dict:
 
 def _run_metrics(model, text_only, recs, tasks) -> dict:
     errors = [r for r in recs if r.get("error")]
+    requested = model.split("@", 1)[0]
+    # Provider adapters may record the provider-qualified name (e.g.
+    # "ollama:qwen3.5:4b") while the provider returns only its model ID.
+    requested_id = requested.split(":", 1)[1] if ":" in requested else requested
     fallback = [r for r in recs if not r.get("error") and r.get("served_model")
-                and r["served_model"] not in (model, model.split("@")[0], "random-baseline", "oracle")]
+                and r["served_model"] not in (model, requested, requested_id, "random-baseline", "oracle")]
     fb_ids = {r["task_id"] for r in fallback}
     scored = [dict(r, task=tasks[r["task_id"]]) for r in recs
               if not r.get("error") and r["task_id"] not in fb_ids and r["task_id"] in tasks]
@@ -161,13 +165,34 @@ th{background:#eef1f5}.ok{color:#1a7f37;font-weight:600}.bad{color:#c0392b;font-
 """
 
 
-def build_report(run_dir: str | Path, max_failures: int = 24) -> Path:
+def build_report(run_dir: str | Path) -> Path:
     run_dir = Path(run_dir)
     manifest = json.loads((run_dir / "manifest.json").read_text())
     tasks = {t["task_id"]: t for t in load_tasks(run_dir)}
     metrics = compute(run_dir)
     out = run_dir / "report"
     out.mkdir(exist_ok=True)
+    # Lossless companion to the summary: preserve every task, every result
+    # record (including retries), and all generated scene/validation data.
+    result_records = {}
+    for path in sorted((run_dir / "results").glob("*.jsonl")):
+        with path.open(encoding="utf-8") as f:
+            result_records[path.name] = [json.loads(line) for line in f if line.strip()]
+    scene_records = {}
+    for path in sorted((run_dir / "scenes").glob("*/scene.json")):
+        scene_id = path.parent.name
+        validation_path = path.parent / "validation.json"
+        scene_records[scene_id] = {
+            "scene": json.loads(path.read_text(encoding="utf-8")),
+            "validation": json.loads(validation_path.read_text(encoding="utf-8")) if validation_path.exists() else None,
+        }
+    rejected_path = run_dir / "rejected.jsonl"
+    rejected = ([json.loads(line) for line in rejected_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+                if rejected_path.exists() else [])
+    (out / "details.json").write_text(json.dumps({
+        "manifest": manifest, "metrics": metrics, "tasks": list(tasks.values()),
+        "results": result_records, "scenes": scene_records, "rejected": rejected,
+    }, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
     (out / "summary.json").write_text(json.dumps(
         {"manifest": manifest, **{k: v for k, v in metrics.items()}}, indent=2, default=str), encoding="utf-8")
 
@@ -255,51 +280,94 @@ def build_report(run_dir: str | Path, max_failures: int = 24) -> Path:
                          "without the image are listed in summary.json as guessable.</p>"
                          "<table><tr><th>model</th><th>accuracy without image</th><th>guessable tasks</th></tr>" + rows + "</table>")
 
-        # failure gallery for the first real model
+        # Include every failure for every evaluated model; the task browser also
+        # shows successful answers and complete raw records.
         parts.append("<h2>Failure gallery</h2><div class=gallery>")
         for r in image_runs.values():
-            for f in r["failures"][:max_failures]:
+            for f in r["failures"]:
                 t = tasks[f["task_id"]]
                 parts.append(f'<div class=tile><img loading=lazy src="../{_esc(t["image"])}" alt="task image">'
                              f'<div><b>{_esc(r["model"])}</b> · {_esc(t["qtype"])}<br>{_esc(t["text"])}<br>'
                              f'expected <span class=ok>{_esc(t["answer"])}</span> · got <span class=bad>{_esc(f["parsed"])}</span>'
                              f' <span class=note>{_esc(f["reason"] or "")}</span></div></div>')
-            break
         parts.append("</div>")
 
-    parts.append('<p style="margin-top:30px"><a href="tasks.html">Browse all tasks →</a></p></main>')
+    parts.append('<p style="margin-top:30px"><a href="tasks.html">Browse all tasks and answers →</a> · '
+                 '<a href="details.json">Download complete run data (JSON) →</a></p></main>')
     page = f"<!doctype html><html><head><meta charset=utf-8><title>BlindSpot report</title><style>{CSS}</style></head><body>{''.join(parts)}</body></html>"
     (out / "index.html").write_text(page, encoding="utf-8")
     _build_task_browser(run_dir, tasks, metrics, out)
     return out / "index.html"
 
 
-def _build_task_browser(run_dir: Path, tasks: dict, metrics: dict, out: Path, limit: int = 600):
-    answers = defaultdict(dict)
-    for key in metrics["runs"]:
-        for tid, r in load_results(run_dir / "results" / f"{key}.jsonl").items():
-            answers[tid][key] = r
+def _build_task_browser(run_dir: Path, tasks: dict, metrics: dict, out: Path):
+    answers = defaultdict(lambda: defaultdict(list))
+    # Preserve every result line, including retries for the same task.
+    for path in sorted((run_dir / "results").glob("*.jsonl")):
+        with path.open(encoding="utf-8") as f:
+            for line in f:
+                if line.strip():
+                    rec = json.loads(line)
+                    answers[rec["task_id"]][path.stem].append(rec)
+
     tiles = []
-    for t in list(tasks.values())[:limit]:
+    for task in tasks.values():
+        result_data = answers.get(task["task_id"], {})
         model_lines = "".join(
-            f"<br>{_esc(k)}: <span class={'ok' if r.get('correct') else 'bad'}>{_esc(r.get('parsed') or r.get('error'))}</span>"
-            for k, r in answers.get(t["task_id"], {}).items())
-        diff = ", ".join(f"{k}={v}" for k, v in t["difficulty"].items())
-        tiles.append(f'<div class=tile data-family="{_esc(t["family"])}" data-qtype="{_esc(t["qtype"])}">'
-                     f'<img loading=lazy src="../{_esc(t["image"])}" alt="task image"><div>'
-                     f'<b>{_esc(t["task_id"])}</b><br>{_esc(t["text"])}<br>answer: <b>{_esc(t["answer"])}</b>'
-                     f'{" ± " + _esc(t["tolerance"]) if t["answer_type"] == "number" and t["answerable"] else ""}'
-                     f'<br><span class=note>skills: {_esc(", ".join(t["skills"]))}<br>{_esc(diff)}</span>{model_lines}</div></div>')
-    fams = sorted({t["family"] for t in tasks.values()})
-    opts = "".join(f"<option>{_esc(f)}</option>" for f in fams)
+            f"<li><b>{_esc(key)}</b>: " + "; ".join(
+                f"<span class={'ok' if result.get('correct') else 'bad'}>"
+                f"{_esc(result.get('parsed') if result.get('parsed') is not None else result.get('error') or 'no parsed answer')}</span>"
+                for result in records
+            ) + "</li>"
+            for key, records in result_data.items()
+        )
+        diff = ", ".join(f"{key}={value}" for key, value in task["difficulty"].items())
+        details = _esc(json.dumps({"task": task, "results": result_data}, indent=2,
+                                  ensure_ascii=False, default=str))
+        tiles.append(
+            f'<div class=tile data-family="{_esc(task["family"])}" data-qtype="{_esc(task["qtype"])}">'
+            f'<img loading=lazy src="../{_esc(task["image"])}" alt="task image"><div>'
+            f'<b>{_esc(task["task_id"])}</b><br>{_esc(task["text"])}<br>expected answer: <b>{_esc(task["answer"])}</b>'
+            f'{" ± " + _esc(task["tolerance"]) if task["answer_type"] == "number" and task["answerable"] else ""}'
+            f'<br><span class=note>skills: {_esc(", ".join(task["skills"]))}<br>{_esc(diff)}</span>'
+            f'<ul>{model_lines}</ul><details><summary>All task and model response fields</summary>'
+            f'<pre>{details}</pre></details></div></div>'
+        )
+
+    families = sorted({task["family"] for task in tasks.values()})
+    options = "".join(f"<option>{_esc(family)}</option>" for family in families)
+    scene_details = []
+    for path in sorted((run_dir / "scenes").glob("*/scene.json")):
+        payload = {"scene": json.loads(path.read_text(encoding="utf-8"))}
+        validation_path = path.parent / "validation.json"
+        if validation_path.exists():
+            payload["validation"] = json.loads(validation_path.read_text(encoding="utf-8"))
+        scene_details.append(
+            f'<details><summary>{_esc(path.parent.name)}: full scene and validation data</summary>'
+            f'<pre>{_esc(json.dumps(payload, indent=2, ensure_ascii=False, default=str))}</pre></details>'
+        )
+    rejected_path = run_dir / "rejected.jsonl"
+    rejected = ([json.loads(line) for line in rejected_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+                if rejected_path.exists() else [])
+    scene_details.append(
+        f'<details><summary>Rejected scenes and questions ({len(rejected)})</summary>'
+        f'<pre>{_esc(json.dumps(rejected, indent=2, ensure_ascii=False, default=str))}</pre></details>'
+    )
     script = """<script>
 const f=document.getElementById('fam'),q=document.getElementById('q');
 function apply(){const fv=f.value,qv=q.value.toLowerCase();document.querySelectorAll('.tile').forEach(el=>{
 el.style.display=(!fv||el.dataset.family===fv)&&(!qv||el.textContent.toLowerCase().includes(qv))?'':'none'})}
 f.onchange=apply;q.oninput=apply;</script>"""
-    page = (f"<!doctype html><html><head><meta charset=utf-8><title>BlindSpot tasks</title><style>{CSS}</style></head><body>"
-            f"<header><h1>Task browser</h1><p>{len(tasks)} tasks (showing up to {limit})</p></header><main>"
-            f"<div class=filters><select id=fam><option value=''>all families</option>{opts}</select>"
-            f"<input id=q placeholder='search text, qtype, answer…' size=40></div>"
-            f"<div class=gallery>{''.join(tiles)}</div><p><a href='index.html'>← report</a></p></main>{script}</body></html>")
+    page = (
+        f"<!doctype html><html><head><meta charset=utf-8><title>BlindSpot run details</title><style>{CSS}"
+        "pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:600px;overflow:auto;background:#f1f3f6;padding:10px}"
+        "details{margin:10px 0;background:#fff;padding:10px;border:1px solid #e2e5ea;border-radius:6px}"
+        f"</style></head><body><header><h1>Task and run details</h1><p>All {len(tasks)} tasks · "
+        "<a href='details.json'>download complete run data (JSON)</a></p></header><main>"
+        f"<div class=filters><select id=fam><option value=''>all families</option>{options}</select>"
+        "<input id=q placeholder='search text, qtype, answer…' size=40></div>"
+        f"<h2>Scene ground truth and validation</h2>{''.join(scene_details)}"
+        f"<h2>Every task and model result</h2><div class=gallery>{''.join(tiles)}</div>"
+        f"<p><a href='index.html'>← report</a></p></main>{script}</body></html>"
+    )
     (out / "tasks.html").write_text(page, encoding="utf-8")
