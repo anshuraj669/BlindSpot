@@ -1,0 +1,118 @@
+{
+  "variants": {
+    "0": [
+      {
+        "name": "cv_links_present",
+        "passed": true,
+        "detail": "13 links traced"
+      },
+      {
+        "name": "cv_no_phantom_links",
+        "passed": true,
+        "detail": "no unexpected lines"
+      },
+      {
+        "name": "cv_arrow_directions",
+        "passed": true,
+        "detail": "all arrowheads at target"
+      },
+      {
+        "name": "image_size",
+        "passed": true,
+        "detail": "1132x858"
+      },
+      {
+        "name": "text_legible_size",
+        "passed": true,
+        "detail": "smallest text 17px >= 10px"
+      },
+      {
+        "name": "deterministic_from_seed",
+        "passed": true,
+        "detail": "3b7685dd0ad9133b"
+      }
+    ]
+  },
+  "questions": {
+    "0": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "integer"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "0"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "0 in [0, 11]"
+      }
+    ],
+    "1": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "boolean"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "True"
+      }
+    ],
+    "2": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "integer"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "2"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "2 in [1, 11]"
+      }
+    ],
+    "3": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "choice"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "'web'"
+      },
+      {
+        "name": "choices_valid",
+        "passed": true,
+        "detail": "['admin', 'api', 'auth', 'billing', 'cdn', 'db', 'gateway', 'logs', 'queue', 'storage', 'web', 'worker']"
+      },
+      {
+        "name": "unambiguous_margin",
+        "passed": true,
+        "detail": "margin=2 required>=1"
+      }
+    ],
+    "4": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "boolean"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "False"
+      }
+    ]
+  }
+}

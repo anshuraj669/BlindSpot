@@ -1,0 +1,142 @@
+{
+  "scene_id": "tables-00000",
+  "family": "tables",
+  "family_version": "1",
+  "seed": 8202840687246431134,
+  "difficulty": {
+    "n_rows": 10,
+    "layout": "minimal",
+    "distractors": "none",
+    "redaction": "none",
+    "degradation": "high",
+    "rotation": 8
+  },
+  "scene": {
+    "doc_type": "QUOTATION",
+    "doc_number": "QT-13987",
+    "vendor": "Bluestone Hardware Co.",
+    "rows": [
+      {
+        "item": "Hose clamps",
+        "sku": "SKU-42847",
+        "unit": "pcs",
+        "qty": 35,
+        "price": 166.0,
+        "total": 5810.0
+      },
+      {
+        "item": "Air filters",
+        "sku": "SKU-32505",
+        "unit": "m",
+        "qty": 47,
+        "price": 160.5,
+        "total": 7543.5
+      },
+      {
+        "item": "Bearings",
+        "sku": "SKU-63711",
+        "unit": "pcs",
+        "qty": 24,
+        "price": 626.75,
+        "total": 15042.0
+      },
+      {
+        "item": "Coil springs",
+        "sku": "SKU-49959",
+        "unit": "pack",
+        "qty": 8,
+        "price": 102.5,
+        "total": 820.0
+      },
+      {
+        "item": "Door hinges",
+        "sku": "SKU-88686",
+        "unit": "m",
+        "qty": 10,
+        "price": 169.0,
+        "total": 1690.0
+      },
+      {
+        "item": "Steel bolts",
+        "sku": "SKU-46426",
+        "unit": "m",
+        "qty": 3,
+        "price": 583.0,
+        "total": 1749.0
+      },
+      {
+        "item": "Wall brackets",
+        "sku": "SKU-46582",
+        "unit": "pcs",
+        "qty": 16,
+        "price": 235.0,
+        "total": 3760.0
+      },
+      {
+        "item": "Hex nuts",
+        "sku": "SKU-58975",
+        "unit": "set",
+        "qty": 24,
+        "price": 427.75,
+        "total": 10266.0
+      },
+      {
+        "item": "Copper wire",
+        "sku": "SKU-38344",
+        "unit": "pcs",
+        "qty": 18,
+        "price": 957.0,
+        "total": 17226.0
+      },
+      {
+        "item": "Relays",
+        "sku": "SKU-92692",
+        "unit": "box",
+        "qty": 28,
+        "price": 878.0,
+        "total": 24584.0
+      }
+    ],
+    "redacted_row": null,
+    "layout": "minimal",
+    "extra_columns": false,
+    "qty_thresholds": [
+      4,
+      5,
+      6,
+      7,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      17,
+      19,
+      20,
+      21,
+      22,
+      23,
+      25,
+      26,
+      27,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46
+    ]
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "variants": {
+    "0": [
+      {
+        "name": "lines_have_text",
+        "passed": true,
+        "detail": "every printed line contains ink"
+      },
+      {
+        "name": "stamp_matches_scene",
+        "passed": true,
+        "detail": "402 stamp-red samples, paid=True"
+      },
+      {
+        "name": "stain_hides_total",
+        "passed": true,
+        "detail": "n/a"
+      },
+      {
+        "name": "image_size",
+        "passed": true,
+        "detail": "506x626"
+      },
+      {
+        "name": "text_legible_size",
+        "passed": true,
+        "detail": "smallest text 13px >= 10px"
+      },
+      {
+        "name": "deterministic_from_seed",
+        "passed": true,
+        "detail": "a8696e31b12f9f34"
+      }
+    ]
+  },
+  "questions": {
+    "0": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "number"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "38.34"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "38.34 in [0, 1000]"
+      },
+      {
+        "name": "tolerance_positive",
+        "passed": true,
+        "detail": "0.01"
+      }
+    ],
+    "1": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "number"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "4.34"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "4.34 in [0, 1000]"
+      },
+      {
+        "name": "tolerance_positive",
+        "passed": true,
+        "detail": "0.01"
+      }
+    ],
+    "2": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "integer"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "3"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "3 in [0, 12]"
+      }
+    ],
+    "3": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "choice"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "'Bananas'"
+      },
+      {
+        "name": "choices_valid",
+        "passed": true,
+        "detail": "['Orange juice', 'Milk 1L', 'Bananas']"
+      },
+      {
+        "name": "unambiguous_margin",
+        "passed": true,
+        "detail": "margin=1.37 required>=1"
+      }
+    ],
+    "4": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "number"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "1.83"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "1.83 in [0, 200]"
+      },
+      {
+        "name": "tolerance_positive",
+        "passed": true,
+        "detail": "0.01"
+      }
+    ],
+    "5": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "boolean"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "True"
+      }
+    ]
+  }
+}

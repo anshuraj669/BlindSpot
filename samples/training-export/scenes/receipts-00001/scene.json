@@ -1,0 +1,83 @@
+{
+  "scene_id": "receipts-00001",
+  "family": "receipts",
+  "family_version": "1",
+  "seed": 658126469321018035,
+  "difficulty": {
+    "n_items": 9,
+    "print_quality": "clean",
+    "stamp_position": "over_text",
+    "damage": "none",
+    "degradation": "none",
+    "rotation": 0
+  },
+  "scene": {
+    "store": "OFFICE DEPOT 24",
+    "date": "2026-03-15",
+    "time": "17:10",
+    "items": [
+      {
+        "name": "Milk 1L",
+        "qty": 1,
+        "unit": 3.04,
+        "amount": 3.04
+      },
+      {
+        "name": "Water 6pk",
+        "qty": 1,
+        "unit": 16.38,
+        "amount": 16.38
+      },
+      {
+        "name": "Apples",
+        "qty": 1,
+        "unit": 22.01,
+        "amount": 22.01
+      },
+      {
+        "name": "Coffee beans",
+        "qty": 1,
+        "unit": 4.28,
+        "amount": 4.28
+      },
+      {
+        "name": "Tape roll",
+        "qty": 1,
+        "unit": 1.96,
+        "amount": 1.96
+      },
+      {
+        "name": "Eggs x12",
+        "qty": 1,
+        "unit": 24.55,
+        "amount": 24.55
+      },
+      {
+        "name": "Light bulb",
+        "qty": 1,
+        "unit": 1.58,
+        "amount": 1.58
+      },
+      {
+        "name": "Cheese",
+        "qty": 1,
+        "unit": 9.44,
+        "amount": 9.44
+      },
+      {
+        "name": "Notebook",
+        "qty": 1,
+        "unit": 17.65,
+        "amount": 17.65
+      }
+    ],
+    "subtotal": 100.89,
+    "tax_rate": 10,
+    "tax": 10.09,
+    "total": 110.98,
+    "paid": false,
+    "print_quality": "clean",
+    "stamp_position": "over_text",
+    "stained": false
+  }
+}

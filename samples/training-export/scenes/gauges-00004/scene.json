@@ -1,0 +1,46 @@
+{
+  "scene_id": "gauges-00004",
+  "family": "gauges",
+  "family_version": "1",
+  "seed": 16015880974652319775,
+  "difficulty": {
+    "n_gauges": 2,
+    "tick_density": "low",
+    "scale": "unusual",
+    "sweep": 270,
+    "occlusion": "none",
+    "degradation": "high",
+    "rotation": 8
+  },
+  "scene": {
+    "sweep": 270,
+    "gauges": [
+      {
+        "label": "LEVEL",
+        "unit": "%",
+        "min": 0,
+        "max": 100,
+        "major_step": 10,
+        "minor_div": 2,
+        "minor_step": 5.0,
+        "redline": 85.0,
+        "value": 97.0,
+        "in_red": true,
+        "occluded": false
+      },
+      {
+        "label": "SPEED",
+        "unit": "rpm x100",
+        "min": 0,
+        "max": 250,
+        "major_step": 25,
+        "minor_div": 2,
+        "minor_step": 12.5,
+        "redline": 200.0,
+        "value": 85.0,
+        "in_red": false,
+        "occluded": false
+      }
+    ]
+  }
+}

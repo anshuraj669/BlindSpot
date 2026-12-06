@@ -8,6 +8,7 @@
   blindspot compare runs/free --free -n 30       free models only: every Ollama vision model + Gemini
   blindspot export runs/x --model M --out runs/x-train   new training data from M's failures
   blindspot leaderboard runs                     rank every model across every run
+  blindspot mutate -n 30                         mutation test: do the verifiers catch a broken renderer?
 """
 
 from __future__ import annotations
@@ -177,6 +178,18 @@ def cmd_leaderboard(args):
     print(f"leaderboard: {build_leaderboard(args.root, args.out)}")
 
 
+def cmd_mutate(args):
+    from blindspot import mutation
+
+    res = mutation.run(args.n, args.seed, args.family or None)
+    print(mutation.format_table(res))
+    for r in res["rows"]:
+        if r["survivors"]:
+            print(f"survived: {r['family']} / {r['mutant']}: {', '.join(r['survivors'][:8])}")
+    if args.json:
+        Path(args.json).write_text(json.dumps(res, indent=2))
+
+
 def cmd_ui(args):
     from blindspot.web import serve
     serve(args.host, args.port)
@@ -261,6 +274,13 @@ def main(argv=None):
     lb.add_argument("root", nargs="?", default="runs", help="folder holding run folders (default: runs)")
     lb.add_argument("--out", help="output HTML file (default: <root>/leaderboard.html)")
     lb.set_defaults(fn=cmd_leaderboard)
+
+    mu = sub.add_parser("mutate", help="mutation test: deliberately broken renderers must fail verification")
+    mu.add_argument("-n", type=int, default=20, help="scenes per family")
+    mu.add_argument("--seed", type=int, default=0)
+    mu.add_argument("--family", action="append")
+    mu.add_argument("--json", help="also write the results to this JSON file")
+    mu.set_defaults(fn=cmd_mutate)
 
     u = sub.add_parser("ui", help="start the local browser UI")
     u.add_argument("--host", default="127.0.0.1")

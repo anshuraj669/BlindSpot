@@ -270,3 +270,28 @@ def test_task_browser_groups_questions_by_picture(run):
     assert page.count('class="tile picture"') == len({t["image"] for t in tasks})
     assert page.count("<li class=q ") == len(tasks)
     assert "random-baseline</b>" in page and "__text-only" not in page.split("<script>")[0].split("<h2>")[-1]
+
+
+def test_robustness_separates_changed_answers_from_lost_format():
+    from blindspot.report.analysis import robustness
+    num = {"answer_type": "number", "answer": 57.0}
+    rec = lambda parsed, ok=False: {"task": num, "parsed": parsed, "correct": ok}  # noqa: E731
+    base = {"a": rec("57", True), "b": rec("10"), "c": rec("12")}
+    styles = {1: {"a": rec("57.0", True), "b": rec("11"), "c": rec("12")},
+              2: {"a": rec("57", True), "b": rec("10"), "c": rec(None)}}
+    r = robustness(base, styles)
+    assert r["compared"] == 2 and r["answer_changed"] == 0.5     # 57 == 57.0; 10 vs 11 changed
+    assert r["format_lost"] == pytest.approx(1 / 3, abs=1e-3)    # c: one wording gave no answer
+
+
+def test_breaking_chart_keeps_every_level_and_one_colour_per_model():
+    from blindspot.report.build import _breaking_section
+    pt = lambda acc, n: {"acc": acc, "n": n, "correct": round(acc * n), "lo": acc - .1, "hi": acc + .1}  # noqa: E731
+    small = {"model": "small", "breaking_points": [{"family": "tables", "axis": "degradation", "levels": ["none", "low"],
+                                                    "points": [pt(1, 1), pt(1, 1)], "drop": None}]}
+    big = {"model": "big", "breaking_points": [{"family": "tables", "axis": "degradation",
+                                                "levels": ["none", "low", "high"],
+                                                "points": [pt(.8, 12), pt(.8, 12), pt(.5, 12)], "drop": .3}]}
+    html = _breaking_section({"s": small, "b": big})
+    assert ">high<" in html                           # the level only the bigger model has is not dropped
+    assert "small:" not in html                       # 1 question per level: no line drawn for it

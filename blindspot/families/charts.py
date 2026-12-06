@@ -231,7 +231,10 @@ class Charts(Family):
         lo, hi = m["y_min"], m["y_max"]
         limit = scene["grid_step"] / 8
         worst = 0.0
-        for it in m["items"]:
+        # compare with the ground truth in the scene, never with the renderer's own record of the values
+        if len(m["items"]) != len(scene["values"]):
+            return [Check("cv_values_match", False, f"{len(m['items'])} bars drawn, {len(scene['values'])} in the data")]
+        for it, truth in zip(m["items"], scene["values"]):
             x = int(round(it["x"]))
             if m["chart_type"] == "bar":
                 y = y1 - 3
@@ -242,5 +245,5 @@ class Charts(Family):
                 ys = [y for y in range(int(y0) - 10, int(y1) + 1) if color_dist(px[x, y], m["color"]) < 60]
                 top = sum(ys) / len(ys) if ys else float("nan")
             est = lo + (y1 - top) / (y1 - y0) * (hi - lo)
-            worst = max(worst, abs(est - it["value"]))
+            worst = max(worst, abs(est - truth))
         return [Check("cv_values_match", worst <= limit, f"max error {worst:.3g} <= {limit:.3g}")]

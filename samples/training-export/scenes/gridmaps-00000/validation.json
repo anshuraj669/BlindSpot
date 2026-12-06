@@ -1,0 +1,91 @@
+{
+  "variants": {
+    "0": [
+      {
+        "name": "cv_cells_match",
+        "passed": true,
+        "detail": "all 144 cells match"
+      },
+      {
+        "name": "path_lengths_consistent",
+        "passed": true,
+        "detail": "[14, 15, 13, None]"
+      },
+      {
+        "name": "image_size",
+        "passed": true,
+        "detail": "642x682"
+      },
+      {
+        "name": "text_legible_size",
+        "passed": true,
+        "detail": "smallest text 16px >= 10px"
+      },
+      {
+        "name": "deterministic_from_seed",
+        "passed": true,
+        "detail": "5d3cd80edb812b20"
+      }
+    ]
+  },
+  "questions": {
+    "0": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "integer"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "14"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "14 in [1, 144]"
+      }
+    ],
+    "1": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "boolean"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "False"
+      }
+    ],
+    "2": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "integer"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "4"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "4 in [0, 12]"
+      }
+    ],
+    "3": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "boolean"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "True"
+      }
+    ]
+  }
+}

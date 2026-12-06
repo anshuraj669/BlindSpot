@@ -1,0 +1,136 @@
+{
+  "scene_id": "tables-00002",
+  "family": "tables",
+  "family_version": "1",
+  "seed": 2756519322338031364,
+  "difficulty": {
+    "n_rows": 10,
+    "layout": "minimal",
+    "distractors": "none",
+    "redaction": "none",
+    "degradation": "high",
+    "rotation": 8
+  },
+  "scene": {
+    "doc_type": "PURCHASE ORDER",
+    "doc_number": "PO-25059",
+    "vendor": "Northwind Components",
+    "rows": [
+      {
+        "item": "Fuses",
+        "sku": "SKU-13211",
+        "unit": "set",
+        "qty": 43,
+        "price": 299.5,
+        "total": 12878.5
+      },
+      {
+        "item": "Air filters",
+        "sku": "SKU-81663",
+        "unit": "pack",
+        "qty": 6,
+        "price": 368.25,
+        "total": 2209.5
+      },
+      {
+        "item": "Copper wire",
+        "sku": "SKU-94280",
+        "unit": "pack",
+        "qty": 15,
+        "price": 689.75,
+        "total": 10346.25
+      },
+      {
+        "item": "Pipe fittings",
+        "sku": "SKU-68140",
+        "unit": "pack",
+        "qty": 5,
+        "price": 387.25,
+        "total": 1936.25
+      },
+      {
+        "item": "Hose clamps",
+        "sku": "SKU-43476",
+        "unit": "pack",
+        "qty": 31,
+        "price": 290.0,
+        "total": 8990.0
+      },
+      {
+        "item": "Rubber gaskets",
+        "sku": "SKU-21173",
+        "unit": "pack",
+        "qty": 18,
+        "price": 925.5,
+        "total": 16659.0
+      },
+      {
+        "item": "Ball valves",
+        "sku": "SKU-52836",
+        "unit": "m",
+        "qty": 17,
+        "price": 267.0,
+        "total": 4539.0
+      },
+      {
+        "item": "Wall brackets",
+        "sku": "SKU-49563",
+        "unit": "box",
+        "qty": 38,
+        "price": 317.75,
+        "total": 12074.5
+      },
+      {
+        "item": "Steel bolts",
+        "sku": "SKU-23802",
+        "unit": "m",
+        "qty": 18,
+        "price": 314.5,
+        "total": 5661.0
+      },
+      {
+        "item": "Cable ties",
+        "sku": "SKU-96926",
+        "unit": "set",
+        "qty": 41,
+        "price": 539.5,
+        "total": 22119.5
+      }
+    ],
+    "redacted_row": null,
+    "layout": "minimal",
+    "extra_columns": false,
+    "qty_thresholds": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      16,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      39,
+      40,
+      42
+    ]
+  }
+}

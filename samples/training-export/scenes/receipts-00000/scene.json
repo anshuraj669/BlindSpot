@@ -1,0 +1,47 @@
+{
+  "scene_id": "receipts-00000",
+  "family": "receipts",
+  "family_version": "1",
+  "seed": 3417697412307702328,
+  "difficulty": {
+    "n_items": 3,
+    "print_quality": "messy",
+    "stamp_position": "margin",
+    "damage": "none",
+    "degradation": "none",
+    "rotation": 8
+  },
+  "scene": {
+    "store": "OFFICE DEPOT 24",
+    "date": "2026-07-18",
+    "time": "09:37",
+    "items": [
+      {
+        "name": "Orange juice",
+        "qty": 1,
+        "unit": 4.34,
+        "amount": 4.34
+      },
+      {
+        "name": "Milk 1L",
+        "qty": 1,
+        "unit": 15.4,
+        "amount": 15.4
+      },
+      {
+        "name": "Bananas",
+        "qty": 1,
+        "unit": 16.77,
+        "amount": 16.77
+      }
+    ],
+    "subtotal": 36.51,
+    "tax_rate": 5,
+    "tax": 1.83,
+    "total": 38.34,
+    "paid": true,
+    "print_quality": "messy",
+    "stamp_position": "margin",
+    "stained": false
+  }
+}

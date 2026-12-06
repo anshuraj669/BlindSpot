@@ -1,0 +1,155 @@
+{
+  "variants": {
+    "0": [
+      {
+        "name": "cv_values_match",
+        "passed": true,
+        "detail": "max error 0.227 <= 2.5"
+      },
+      {
+        "name": "image_size",
+        "passed": true,
+        "detail": "1146x906"
+      },
+      {
+        "name": "text_legible_size",
+        "passed": true,
+        "detail": "smallest text 14px >= 10px"
+      },
+      {
+        "name": "deterministic_from_seed",
+        "passed": true,
+        "detail": "09e09de815764f01"
+      }
+    ]
+  },
+  "questions": {
+    "0": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "number"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "33"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "33 in [0, 120]"
+      },
+      {
+        "name": "tolerance_positive",
+        "passed": true,
+        "detail": "5.0"
+      }
+    ],
+    "1": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "choice"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "'Aug'"
+      },
+      {
+        "name": "choices_valid",
+        "passed": true,
+        "detail": "['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep']"
+      },
+      {
+        "name": "unambiguous_margin",
+        "passed": true,
+        "detail": "margin=0.85 required>=0.5"
+      }
+    ],
+    "2": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "choice"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "'May'"
+      },
+      {
+        "name": "choices_valid",
+        "passed": true,
+        "detail": "['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep']"
+      },
+      {
+        "name": "unambiguous_margin",
+        "passed": true,
+        "detail": "margin=1.25 required>=0.5"
+      }
+    ],
+    "3": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "number"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "24"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "24 in [0, 120]"
+      },
+      {
+        "name": "tolerance_positive",
+        "passed": true,
+        "detail": "10.0"
+      }
+    ],
+    "4": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "integer"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "1"
+      },
+      {
+        "name": "unambiguous_margin",
+        "passed": true,
+        "detail": "margin=0.4 required>=0.3"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "1 in [0, 9]"
+      }
+    ],
+    "5": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "boolean"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "True"
+      },
+      {
+        "name": "unambiguous_margin",
+        "passed": true,
+        "detail": "margin=0.788 required>=0.25"
+      }
+    ]
+  }
+}

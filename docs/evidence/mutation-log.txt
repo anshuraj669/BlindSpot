@@ -1,0 +1,23 @@
+| Family | Mutant (simulated renderer bug) | Applied | Killed | Kill rate |
+|---|---|---|---|---|
+| charts | one value off by 3 grid steps | 30 | 30 | 100% |
+| charts | two values swapped | 30 | 30 | 100% |
+| diagrams | link missing | 30 | 30 | 100% |
+| diagrams | extra link drawn | 30 | 30 | 100% |
+| diagrams | arrow drawn backwards | 18 | 18 | 100% |
+| gauges | needle moved by 15% of the scale | 29 | 29 | 100% |
+| gauges | hidden needle drawn visible | 7 | 7 | 100% |
+| gridmaps | floor/rack cell flipped | 30 | 30 | 100% |
+| gridmaps | robot drawn in the wrong cell | 30 | 30 | 100% |
+| receipts | PAID stamp flipped | 30 | 30 | 100% |
+| receipts | coffee stain not drawn | 8 | 8 | 100% |
+| receipts | a line amount printed wrong (known gap: no OCR) | 30 | 0 | 0% |
+| shelves | wrong product in a slot | 30 | 30 | 100% |
+| shelves | promo sign not drawn | 4 | 4 | 100% |
+| tables | a table cell left empty | 30 | 30 | 100% |
+| tables | a price printed wrong (known gap: no OCR) | 30 | 0 | 0% |
+| tables | redacted cell left readable | 3 | 3 | 100% |
+| **all** | | **399** | **339** | **85%** |
+| **all except documented gaps** | | **339** | **339** | **100%** |
+survived: receipts / a line amount printed wrong (known gap: no OCR): receipts#0, receipts#1, receipts#2, receipts#3, receipts#4, receipts#5, receipts#6, receipts#7
+survived: tables / a price printed wrong (known gap: no OCR): tables#0, tables#1, tables#2, tables#3, tables#4, tables#5, tables#6, tables#7

@@ -1,0 +1,187 @@
+{
+  "variants": {
+    "0": [
+      {
+        "name": "lines_have_text",
+        "passed": true,
+        "detail": "every printed line contains ink"
+      },
+      {
+        "name": "stamp_matches_scene",
+        "passed": true,
+        "detail": "347 stamp-red samples, paid=True"
+      },
+      {
+        "name": "stain_hides_total",
+        "passed": true,
+        "detail": "n/a"
+      },
+      {
+        "name": "image_size",
+        "passed": true,
+        "detail": "430x750"
+      },
+      {
+        "name": "text_legible_size",
+        "passed": true,
+        "detail": "smallest text 13px >= 10px"
+      },
+      {
+        "name": "deterministic_from_seed",
+        "passed": true,
+        "detail": "5ef566d08980fe43"
+      }
+    ],
+    "1": [
+      {
+        "name": "lines_have_text",
+        "passed": true,
+        "detail": "every printed line contains ink"
+      },
+      {
+        "name": "stamp_matches_scene",
+        "passed": true,
+        "detail": "398 stamp-red samples, paid=True"
+      },
+      {
+        "name": "stain_hides_total",
+        "passed": true,
+        "detail": "n/a"
+      },
+      {
+        "name": "image_size",
+        "passed": true,
+        "detail": "430x750"
+      },
+      {
+        "name": "text_legible_size",
+        "passed": true,
+        "detail": "smallest text 13px >= 10px"
+      },
+      {
+        "name": "deterministic_from_seed",
+        "passed": true,
+        "detail": "17be6c4f4fb8c97f"
+      }
+    ]
+  },
+  "questions": {
+    "0": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "number"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "209.48"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "209.48 in [0, 1000]"
+      },
+      {
+        "name": "tolerance_positive",
+        "passed": true,
+        "detail": "0.01"
+      }
+    ],
+    "1": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "number"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "17.32"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "17.32 in [0, 1000]"
+      },
+      {
+        "name": "tolerance_positive",
+        "passed": true,
+        "detail": "0.01"
+      }
+    ],
+    "2": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "integer"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "9"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "9 in [0, 12]"
+      }
+    ],
+    "3": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "choice"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "'Coffee beans'"
+      },
+      {
+        "name": "choices_valid",
+        "passed": true,
+        "detail": "['Water 6pk', 'Notebook', 'Printer paper', 'Paper towels', 'Batteries AA', 'Soap', 'Bananas', 'Coffee beans', 'Cheese']"
+      },
+      {
+        "name": "unambiguous_margin",
+        "passed": true,
+        "detail": "margin=22.1 required>=1"
+      }
+    ],
+    "4": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "number"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "19.04"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "19.04 in [0, 200]"
+      },
+      {
+        "name": "tolerance_positive",
+        "passed": true,
+        "detail": "0.01"
+      }
+    ],
+    "5": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "boolean"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "True"
+      }
+    ]
+  }
+}

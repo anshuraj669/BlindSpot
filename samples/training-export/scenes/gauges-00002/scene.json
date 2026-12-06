@@ -1,0 +1,72 @@
+{
+  "scene_id": "gauges-00002",
+  "family": "gauges",
+  "family_version": "1",
+  "seed": 7941828332243417572,
+  "difficulty": {
+    "n_gauges": 4,
+    "tick_density": "medium",
+    "scale": "simple",
+    "sweep": 180,
+    "occlusion": "none",
+    "degradation": "low",
+    "rotation": 8
+  },
+  "scene": {
+    "sweep": 180,
+    "gauges": [
+      {
+        "label": "COOLANT",
+        "unit": "\u00b0C",
+        "min": 0,
+        "max": 200,
+        "major_step": 20,
+        "minor_div": 4,
+        "minor_step": 5.0,
+        "redline": 145.0,
+        "value": 84.5,
+        "in_red": false,
+        "occluded": false
+      },
+      {
+        "label": "VOLTAGE",
+        "unit": "V",
+        "min": 0,
+        "max": 300,
+        "major_step": 50,
+        "minor_div": 5,
+        "minor_step": 10.0,
+        "redline": 210.0,
+        "value": 281.0,
+        "in_red": true,
+        "occluded": false
+      },
+      {
+        "label": "FLOW",
+        "unit": "L/min",
+        "min": 0,
+        "max": 100,
+        "major_step": 10,
+        "minor_div": 5,
+        "minor_step": 2.0,
+        "redline": 76.0,
+        "value": 62.2,
+        "in_red": false,
+        "occluded": false
+      },
+      {
+        "label": "OIL PRESS",
+        "unit": "bar",
+        "min": 0,
+        "max": 300,
+        "major_step": 50,
+        "minor_div": 5,
+        "minor_step": 10.0,
+        "redline": 230.0,
+        "value": 244.0,
+        "in_red": true,
+        "occluded": false
+      }
+    ]
+  }
+}

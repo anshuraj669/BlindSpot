@@ -1,0 +1,116 @@
+{
+  "variants": {
+    "0": [
+      {
+        "name": "needle_contrast",
+        "passed": true,
+        "detail": "dist=291"
+      },
+      {
+        "name": "OIL PRESS:cv_reading_matches",
+        "passed": true,
+        "detail": "cv=13.63 truth=13.7 err=0.0704 limit=0.25 score=1.00"
+      },
+      {
+        "name": "image_size",
+        "passed": true,
+        "detail": "566x566"
+      },
+      {
+        "name": "text_legible_size",
+        "passed": true,
+        "detail": "smallest text 16px >= 10px"
+      },
+      {
+        "name": "deterministic_from_seed",
+        "passed": true,
+        "detail": "ac9e529b8c7de0f1"
+      }
+    ]
+  },
+  "questions": {
+    "0": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "number"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "13.7"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "13.7 in [0, 100]"
+      },
+      {
+        "name": "tolerance_positive",
+        "passed": true,
+        "detail": "0.5"
+      }
+    ],
+    "1": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "boolean"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "False"
+      },
+      {
+        "name": "unambiguous_margin",
+        "passed": true,
+        "detail": "margin=58.3 required>=1"
+      }
+    ],
+    "2": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "number"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "86.3"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "86.3 in [0, 100]"
+      },
+      {
+        "name": "tolerance_positive",
+        "passed": true,
+        "detail": "0.5"
+      }
+    ],
+    "3": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "number"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "0.9446"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "0.9446 in [0.0, 6.89476]"
+      },
+      {
+        "name": "tolerance_positive",
+        "passed": true,
+        "detail": "0.084474"
+      }
+    ]
+  }
+}

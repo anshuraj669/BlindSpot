@@ -1,0 +1,47 @@
+{
+  "scene_id": "receipts-00002",
+  "family": "receipts",
+  "family_version": "1",
+  "seed": 7645863201174606343,
+  "difficulty": {
+    "n_items": 3,
+    "print_quality": "messy",
+    "stamp_position": "margin",
+    "damage": "none",
+    "degradation": "none",
+    "rotation": 8
+  },
+  "scene": {
+    "store": "BLUE DOOR CAFE",
+    "date": "2026-12-08",
+    "time": "11:27",
+    "items": [
+      {
+        "name": "Cheese",
+        "qty": 2,
+        "unit": 5.65,
+        "amount": 11.3
+      },
+      {
+        "name": "Tape roll",
+        "qty": 1,
+        "unit": 11.03,
+        "amount": 11.03
+      },
+      {
+        "name": "Coffee beans",
+        "qty": 3,
+        "unit": 11.6,
+        "amount": 34.8
+      }
+    ],
+    "subtotal": 57.13,
+    "tax_rate": 10,
+    "tax": 5.71,
+    "total": 62.84,
+    "paid": false,
+    "print_quality": "messy",
+    "stamp_position": "margin",
+    "stained": false
+  }
+}

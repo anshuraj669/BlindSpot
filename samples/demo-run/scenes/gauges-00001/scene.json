@@ -1,0 +1,72 @@
+{
+  "scene_id": "gauges-00001",
+  "family": "gauges",
+  "family_version": "1",
+  "seed": 12891588642462836873,
+  "difficulty": {
+    "n_gauges": 4,
+    "tick_density": "medium",
+    "scale": "simple",
+    "sweep": 180,
+    "occlusion": "none",
+    "degradation": "low",
+    "rotation": 8
+  },
+  "scene": {
+    "sweep": 180,
+    "gauges": [
+      {
+        "label": "COOLANT",
+        "unit": "\u00b0C",
+        "min": 0,
+        "max": 160,
+        "major_step": 20,
+        "minor_div": 4,
+        "minor_step": 5.0,
+        "redline": 120.0,
+        "value": 52.0,
+        "in_red": false,
+        "occluded": false
+      },
+      {
+        "label": "FLOW",
+        "unit": "L/min",
+        "min": 0,
+        "max": 160,
+        "major_step": 20,
+        "minor_div": 4,
+        "minor_step": 5.0,
+        "redline": 135.0,
+        "value": 71.5,
+        "in_red": false,
+        "occluded": false
+      },
+      {
+        "label": "VOLTAGE",
+        "unit": "V",
+        "min": 0,
+        "max": 10,
+        "major_step": 1,
+        "minor_div": 5,
+        "minor_step": 0.2,
+        "redline": 8.2,
+        "value": 8.56,
+        "in_red": true,
+        "occluded": false
+      },
+      {
+        "label": "LEVEL",
+        "unit": "%",
+        "min": 0,
+        "max": 100,
+        "major_step": 10,
+        "minor_div": 5,
+        "minor_step": 2.0,
+        "redline": 86.0,
+        "value": 96.0,
+        "in_red": true,
+        "occluded": false
+      }
+    ]
+  }
+}

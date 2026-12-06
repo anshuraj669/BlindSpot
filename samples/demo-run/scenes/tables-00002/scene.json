@@ -1,0 +1,122 @@
+{
+  "scene_id": "tables-00002",
+  "family": "tables",
+  "family_version": "1",
+  "seed": 233840640199916438,
+  "difficulty": {
+    "n_rows": 7,
+    "layout": "grid",
+    "distractors": "none",
+    "redaction": "none",
+    "degradation": "none",
+    "rotation": 0
+  },
+  "scene": {
+    "doc_type": "INVOICE",
+    "doc_number": "INV-56506",
+    "vendor": "Meridian Parts Ltd.",
+    "rows": [
+      {
+        "item": "Rubber gaskets",
+        "sku": "SKU-56860",
+        "unit": "pack",
+        "qty": 2,
+        "price": 3.25,
+        "total": 6.5
+      },
+      {
+        "item": "Copper wire",
+        "sku": "SKU-88216",
+        "unit": "pcs",
+        "qty": 21,
+        "price": 996.25,
+        "total": 20921.25
+      },
+      {
+        "item": "Coil springs",
+        "sku": "SKU-27732",
+        "unit": "box",
+        "qty": 36,
+        "price": 869.25,
+        "total": 31293.0
+      },
+      {
+        "item": "Air filters",
+        "sku": "SKU-72087",
+        "unit": "box",
+        "qty": 18,
+        "price": 297.75,
+        "total": 5359.5
+      },
+      {
+        "item": "Drill bits",
+        "sku": "SKU-55523",
+        "unit": "box",
+        "qty": 17,
+        "price": 314.5,
+        "total": 5346.5
+      },
+      {
+        "item": "Bearings",
+        "sku": "SKU-48928",
+        "unit": "pcs",
+        "qty": 1,
+        "price": 576.25,
+        "total": 576.25
+      },
+      {
+        "item": "Door hinges",
+        "sku": "SKU-94326",
+        "unit": "pack",
+        "qty": 47,
+        "price": 398.0,
+        "total": 18706.0
+      }
+    ],
+    "redacted_row": null,
+    "layout": "grid",
+    "extra_columns": false,
+    "qty_thresholds": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      19,
+      20,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46
+    ]
+  }
+}

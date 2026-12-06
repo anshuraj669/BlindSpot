@@ -1,0 +1,143 @@
+{
+  "scene_id": "tables-00000",
+  "family": "tables",
+  "family_version": "1",
+  "seed": 4515357296583871086,
+  "difficulty": {
+    "n_rows": 10,
+    "layout": "grid",
+    "distractors": "none",
+    "redaction": "none",
+    "degradation": "low",
+    "rotation": 0
+  },
+  "scene": {
+    "doc_type": "QUOTATION",
+    "doc_number": "QT-95176",
+    "vendor": "Northwind Components",
+    "rows": [
+      {
+        "item": "Coil springs",
+        "sku": "SKU-28572",
+        "unit": "m",
+        "qty": 21,
+        "price": 221.25,
+        "total": 4646.25
+      },
+      {
+        "item": "Relays",
+        "sku": "SKU-57509",
+        "unit": "pack",
+        "qty": 17,
+        "price": 713.5,
+        "total": 12129.5
+      },
+      {
+        "item": "Hex nuts",
+        "sku": "SKU-51530",
+        "unit": "set",
+        "qty": 8,
+        "price": 499.75,
+        "total": 3998.0
+      },
+      {
+        "item": "Door hinges",
+        "sku": "SKU-54212",
+        "unit": "box",
+        "qty": 19,
+        "price": 223.0,
+        "total": 4237.0
+      },
+      {
+        "item": "Copper wire",
+        "sku": "SKU-73250",
+        "unit": "m",
+        "qty": 2,
+        "price": 624.75,
+        "total": 1249.5
+      },
+      {
+        "item": "Ball valves",
+        "sku": "SKU-89230",
+        "unit": "pcs",
+        "qty": 48,
+        "price": 177.25,
+        "total": 8508.0
+      },
+      {
+        "item": "Pipe fittings",
+        "sku": "SKU-80092",
+        "unit": "set",
+        "qty": 11,
+        "price": 667.0,
+        "total": 7337.0
+      },
+      {
+        "item": "Washers",
+        "sku": "SKU-80966",
+        "unit": "pcs",
+        "qty": 16,
+        "price": 20.0,
+        "total": 320.0
+      },
+      {
+        "item": "Bearings",
+        "sku": "SKU-41449",
+        "unit": "set",
+        "qty": 39,
+        "price": 630.0,
+        "total": 24570.0
+      },
+      {
+        "item": "Cable ties",
+        "sku": "SKU-48758",
+        "unit": "m",
+        "qty": 47,
+        "price": 154.25,
+        "total": 7249.75
+      }
+    ],
+    "redacted_row": null,
+    "layout": "grid",
+    "extra_columns": false,
+    "qty_thresholds": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      18,
+      20,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46
+    ]
+  }
+}

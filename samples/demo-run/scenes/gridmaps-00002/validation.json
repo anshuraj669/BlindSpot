@@ -1,0 +1,118 @@
+{
+  "variants": {
+    "0": [
+      {
+        "name": "cv_cells_match",
+        "passed": true,
+        "detail": "all 36 cells match"
+      },
+      {
+        "name": "path_lengths_consistent",
+        "passed": true,
+        "detail": "[3, 3]"
+      },
+      {
+        "name": "image_size",
+        "passed": true,
+        "detail": "602x600"
+      },
+      {
+        "name": "text_legible_size",
+        "passed": true,
+        "detail": "smallest text 16px >= 10px"
+      },
+      {
+        "name": "deterministic_from_seed",
+        "passed": true,
+        "detail": "af8387f483d4afe5"
+      }
+    ],
+    "1": [
+      {
+        "name": "cv_cells_match",
+        "passed": true,
+        "detail": "all 36 cells match"
+      },
+      {
+        "name": "path_lengths_consistent",
+        "passed": true,
+        "detail": "[3, 3]"
+      },
+      {
+        "name": "image_size",
+        "passed": true,
+        "detail": "602x600"
+      },
+      {
+        "name": "text_legible_size",
+        "passed": true,
+        "detail": "smallest text 16px >= 10px"
+      },
+      {
+        "name": "deterministic_from_seed",
+        "passed": true,
+        "detail": "f448f4ec2fa04c9e"
+      }
+    ]
+  },
+  "questions": {
+    "0": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "integer"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "3"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "3 in [1, 36]"
+      }
+    ],
+    "1": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "boolean"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "True"
+      }
+    ],
+    "2": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "integer"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "1"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "1 in [0, 6]"
+      }
+    ],
+    "3": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "boolean"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "False"
+      }
+    ]
+  }
+}

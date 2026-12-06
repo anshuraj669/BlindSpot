@@ -1,0 +1,160 @@
+{
+  "variants": {
+    "0": [
+      {
+        "name": "cells_have_text",
+        "passed": true,
+        "detail": "all visible cells contain text"
+      },
+      {
+        "name": "text_inside_columns",
+        "passed": true,
+        "detail": "no ink on column boundaries"
+      },
+      {
+        "name": "redaction_opaque",
+        "passed": true,
+        "detail": "n/a"
+      },
+      {
+        "name": "image_size",
+        "passed": true,
+        "detail": "1000x555"
+      },
+      {
+        "name": "text_legible_size",
+        "passed": true,
+        "detail": "smallest text 15px >= 10px"
+      },
+      {
+        "name": "deterministic_from_seed",
+        "passed": true,
+        "detail": "d9f1235306be8393"
+      }
+    ]
+  },
+  "questions": {
+    "0": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "number"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "384.0"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "384.0 in [0, 1000.0]"
+      },
+      {
+        "name": "tolerance_positive",
+        "passed": true,
+        "detail": "0.01"
+      }
+    ],
+    "1": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "integer"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "20"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "20 in [0, 48]"
+      }
+    ],
+    "2": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "choice"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "'Bearings'"
+      },
+      {
+        "name": "choices_valid",
+        "passed": true,
+        "detail": "['Bearings', 'Fuses', 'Coil springs', 'Door hinges', 'Ball valves', 'Hex nuts', 'Relays']"
+      },
+      {
+        "name": "unambiguous_margin",
+        "passed": true,
+        "detail": "margin=2.58e+03 required>=1"
+      }
+    ],
+    "3": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "integer"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "3"
+      },
+      {
+        "name": "unambiguous_margin",
+        "passed": true,
+        "detail": "margin=2 required>=1"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "3 in [0, 7]"
+      }
+    ],
+    "4": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "number"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "71040.5"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "71040.5 in [0, 336000.0]"
+      },
+      {
+        "name": "tolerance_positive",
+        "passed": true,
+        "detail": "0.01"
+      }
+    ],
+    "5": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "boolean"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "False"
+      },
+      {
+        "name": "unambiguous_margin",
+        "passed": true,
+        "detail": "margin=2.58e+03 required>=0.01"
+      }
+    ]
+  }
+}

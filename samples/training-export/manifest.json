@@ -1,0 +1,430 @@
+{
+  "generator": "blindspot",
+  "generator_version": "0.1.0",
+  "created": "2026-12-05T04:03:37",
+  "config": {
+    "families": [
+      "charts",
+      "diagrams",
+      "gauges",
+      "gridmaps",
+      "receipts",
+      "shelves",
+      "tables"
+    ],
+    "n_scenes": 28,
+    "seed": 1968873687,
+    "variants": 1,
+    "overrides": {},
+    "sweep": null,
+    "targeted": true,
+    "keep_qtypes": {
+      "charts": [
+        "count_above",
+        "ratio_twice",
+        "read_value"
+      ],
+      "diagrams": [
+        "adjacent",
+        "degree",
+        "hops",
+        "hub",
+        "reachable"
+      ],
+      "gauges": [
+        "count_in_red",
+        "headroom",
+        "in_red_zone",
+        "read_value",
+        "unit_conversion"
+      ],
+      "gridmaps": [
+        "cell_is_rack",
+        "count_racks_row",
+        "nearest_dock",
+        "reachable",
+        "shortest_path"
+      ],
+      "receipts": [
+        "count_items",
+        "most_expensive",
+        "paid_stamp",
+        "read_tax"
+      ],
+      "shelves": [
+        "count_empty_shelf",
+        "count_product_shelf",
+        "count_product_total",
+        "most_common_product",
+        "most_empty_shelf",
+        "product_present"
+      ],
+      "tables": [
+        "count_qty_above",
+        "lookup_price",
+        "sum_totals"
+      ]
+    }
+  },
+  "families": {
+    "charts": {
+      "version": "1",
+      "title": "Business charts",
+      "application": "AI assistants that read charts in financial reports, BI dashboards and slide decks.",
+      "why_errors_matter": "Misread values or rankings flow straight into business decisions; truncated axes visually exaggerate differences and mislead careless readers.",
+      "axes": {
+        "chart_type": [
+          "bar",
+          "line"
+        ],
+        "n_items": [
+          4,
+          6,
+          9
+        ],
+        "annotations": [
+          "labels",
+          "none"
+        ],
+        "axis": [
+          "zero",
+          "truncated"
+        ],
+        "degradation": [
+          "none",
+          "low",
+          "high"
+        ],
+        "rotation": [
+          0,
+          8,
+          20
+        ]
+      }
+    },
+    "diagrams": {
+      "version": "1",
+      "title": "System and network diagrams",
+      "application": "Assistants reading architecture, network and data-flow diagrams for incident response and reviews.",
+      "why_errors_matter": "A missed or invented link gives a wrong blast-radius estimate in an outage, or hides a data path from a security review.",
+      "axes": {
+        "n_nodes": [
+          5,
+          8,
+          12
+        ],
+        "density": [
+          "sparse",
+          "dense"
+        ],
+        "edges": [
+          "undirected",
+          "directed"
+        ],
+        "degradation": [
+          "none",
+          "low",
+          "high"
+        ],
+        "rotation": [
+          0,
+          8,
+          20
+        ]
+      }
+    },
+    "gauges": {
+      "version": "1",
+      "title": "Industrial instrument panels",
+      "application": "Automated inspection of analog gauges by robots and CCTV in plants, refineries and utilities.",
+      "why_errors_matter": "A misread pressure or temperature gauge means a missed alarm or a false shutdown; an AI that guesses instead of saying 'cannot read' hides failures.",
+      "axes": {
+        "n_gauges": [
+          1,
+          2,
+          4
+        ],
+        "tick_density": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "scale": [
+          "simple",
+          "unusual"
+        ],
+        "sweep": [
+          270,
+          180
+        ],
+        "occlusion": [
+          "none",
+          "one"
+        ],
+        "degradation": [
+          "none",
+          "low",
+          "high"
+        ],
+        "rotation": [
+          0,
+          8,
+          20
+        ]
+      }
+    },
+    "gridmaps": {
+      "version": "1",
+      "title": "Warehouse floor maps",
+      "application": "Robots and planning assistants reading facility maps to plan routes between docks.",
+      "why_errors_matter": "Misreading the map means planning a route through a rack or sending a robot to a dock that is walled off; spatial reasoning errors are silent until something collides.",
+      "axes": {
+        "grid_size": [
+          6,
+          9,
+          12
+        ],
+        "rack_density": [
+          "low",
+          "high"
+        ],
+        "n_docks": [
+          2,
+          4
+        ],
+        "degradation": [
+          "none",
+          "low",
+          "high"
+        ],
+        "rotation": [
+          0,
+          8,
+          20
+        ]
+      }
+    },
+    "receipts": {
+      "version": "1",
+      "title": "Scanned receipts",
+      "application": "Expense and accounts-payable automation reading photographed or scanned shop receipts.",
+      "why_errors_matter": "A misread total is a wrong reimbursement or payment; inventing a total hidden by a stain instead of saying it can't be read is an audit failure.",
+      "axes": {
+        "n_items": [
+          3,
+          6,
+          9
+        ],
+        "print_quality": [
+          "clean",
+          "faded",
+          "messy"
+        ],
+        "stamp_position": [
+          "margin",
+          "over_text"
+        ],
+        "damage": [
+          "none",
+          "stain"
+        ],
+        "degradation": [
+          "none",
+          "low",
+          "high"
+        ],
+        "rotation": [
+          0,
+          8,
+          20
+        ]
+      }
+    },
+    "shelves": {
+      "version": "1",
+      "title": "Retail shelf audit",
+      "application": "Shelf-monitoring cameras and store robots counting stock, empty facings and product placement.",
+      "why_errors_matter": "Miscounted stock or missed empty slots mean missed restocks and lost sales; guessing what is behind a promo sign hides a blind spot.",
+      "axes": {
+        "n_shelves": [
+          2,
+          3,
+          4
+        ],
+        "slots": [
+          6,
+          9,
+          12
+        ],
+        "n_products": [
+          3,
+          5
+        ],
+        "occlusion": [
+          "none",
+          "one"
+        ],
+        "degradation": [
+          "none",
+          "low",
+          "high"
+        ],
+        "rotation": [
+          0,
+          8,
+          20
+        ]
+      }
+    },
+    "tables": {
+      "version": "1",
+      "title": "Invoices and purchase orders",
+      "application": "Document AI that extracts line items and totals from invoices, purchase orders and quotations.",
+      "why_errors_matter": "A misread price or total becomes a wrong payment; inventing a value for a redacted cell instead of saying it is not visible is an audit and compliance failure.",
+      "axes": {
+        "n_rows": [
+          4,
+          7,
+          10
+        ],
+        "layout": [
+          "grid",
+          "minimal"
+        ],
+        "distractors": [
+          "none",
+          "extra_columns"
+        ],
+        "redaction": [
+          "none",
+          "one"
+        ],
+        "degradation": [
+          "none",
+          "low",
+          "high"
+        ],
+        "rotation": [
+          0,
+          8,
+          20
+        ]
+      }
+    }
+  },
+  "counts": {
+    "scenes": 28,
+    "tasks": 119,
+    "rejections": 0
+  },
+  "dataset_checks": {
+    "answer_balance": [
+      {
+        "family": "charts",
+        "qtype": "ratio_twice",
+        "n": 2,
+        "most_common": "True",
+        "share": 0.5,
+        "ok": true
+      },
+      {
+        "family": "diagrams",
+        "qtype": "adjacent",
+        "n": 4,
+        "most_common": "True",
+        "share": 0.5,
+        "ok": true
+      },
+      {
+        "family": "diagrams",
+        "qtype": "hub",
+        "n": 2,
+        "most_common": "cdn",
+        "share": 0.5,
+        "ok": true
+      },
+      {
+        "family": "diagrams",
+        "qtype": "reachable",
+        "n": 3,
+        "most_common": "True",
+        "share": 0.667,
+        "ok": true
+      },
+      {
+        "family": "gauges",
+        "qtype": "in_red_zone",
+        "n": 6,
+        "most_common": "False",
+        "share": 0.5,
+        "ok": true
+      },
+      {
+        "family": "gridmaps",
+        "qtype": "cell_is_rack",
+        "n": 4,
+        "most_common": "True",
+        "share": 0.5,
+        "ok": true
+      },
+      {
+        "family": "gridmaps",
+        "qtype": "nearest_dock",
+        "n": 3,
+        "most_common": "Dock 2",
+        "share": 0.333,
+        "ok": true
+      },
+      {
+        "family": "gridmaps",
+        "qtype": "reachable",
+        "n": 4,
+        "most_common": "False",
+        "share": 0.5,
+        "ok": true
+      },
+      {
+        "family": "receipts",
+        "qtype": "most_expensive",
+        "n": 3,
+        "most_common": "Bananas",
+        "share": 0.333,
+        "ok": true
+      },
+      {
+        "family": "receipts",
+        "qtype": "paid_stamp",
+        "n": 3,
+        "most_common": "False",
+        "share": 0.667,
+        "ok": true
+      },
+      {
+        "family": "shelves",
+        "qtype": "most_common_product",
+        "n": 5,
+        "most_common": "cola",
+        "share": 0.4,
+        "ok": true
+      },
+      {
+        "family": "shelves",
+        "qtype": "most_empty_shelf",
+        "n": 3,
+        "most_common": "shelf 1",
+        "share": 1.0,
+        "ok": true
+      },
+      {
+        "family": "shelves",
+        "qtype": "product_present",
+        "n": 5,
+        "most_common": "True",
+        "share": 0.6,
+        "ok": true
+      }
+    ],
+    "duplicate_tasks": 0
+  },
+  "seconds": 9.7
+}

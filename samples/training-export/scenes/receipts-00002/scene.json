@@ -1,0 +1,47 @@
+{
+  "scene_id": "receipts-00002",
+  "family": "receipts",
+  "family_version": "1",
+  "seed": 2580411347072625197,
+  "difficulty": {
+    "n_items": 3,
+    "print_quality": "messy",
+    "stamp_position": "margin",
+    "damage": "none",
+    "degradation": "none",
+    "rotation": 8
+  },
+  "scene": {
+    "store": "CORNER MART",
+    "date": "2026-11-15",
+    "time": "13:00",
+    "items": [
+      {
+        "name": "Batteries AA",
+        "qty": 1,
+        "unit": 3.92,
+        "amount": 3.92
+      },
+      {
+        "name": "Apples",
+        "qty": 1,
+        "unit": 21.97,
+        "amount": 21.97
+      },
+      {
+        "name": "Milk 1L",
+        "qty": 3,
+        "unit": 16.54,
+        "amount": 49.62
+      }
+    ],
+    "subtotal": 75.51,
+    "tax_rate": 8,
+    "tax": 6.04,
+    "total": 81.55,
+    "paid": false,
+    "print_quality": "messy",
+    "stamp_position": "margin",
+    "stained": false
+  }
+}
