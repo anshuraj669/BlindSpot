@@ -1,0 +1,46 @@
+{
+  "scene_id": "gauges-00000",
+  "family": "gauges",
+  "family_version": "1",
+  "seed": 7103365105910448125,
+  "difficulty": {
+    "n_gauges": 2,
+    "tick_density": "low",
+    "scale": "unusual",
+    "sweep": 270,
+    "occlusion": "none",
+    "degradation": "high",
+    "rotation": 8
+  },
+  "scene": {
+    "sweep": 270,
+    "gauges": [
+      {
+        "label": "PRESSURE",
+        "unit": "psi",
+        "min": -20,
+        "max": 120,
+        "major_step": 20,
+        "minor_div": 2,
+        "minor_step": 10.0,
+        "redline": 90.0,
+        "value": 33.0,
+        "in_red": false,
+        "occluded": false
+      },
+      {
+        "label": "TEMP",
+        "unit": "\u00b0C",
+        "min": -20,
+        "max": 120,
+        "major_step": 20,
+        "minor_div": 2,
+        "minor_step": 10.0,
+        "redline": 100.0,
+        "value": 50.0,
+        "in_red": false,
+        "occluded": false
+      }
+    ]
+  }
+}

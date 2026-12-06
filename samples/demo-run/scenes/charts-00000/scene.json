@@ -1,0 +1,40 @@
+{
+  "scene_id": "charts-00000",
+  "family": "charts",
+  "family_version": "1",
+  "seed": 4691960066448461125,
+  "difficulty": {
+    "chart_type": "line",
+    "n_items": 4,
+    "annotations": "labels",
+    "axis": "truncated",
+    "degradation": "low",
+    "rotation": 8
+  },
+  "scene": {
+    "chart_type": "line",
+    "title": "Monthly active users",
+    "y_label": "Users (thousands)",
+    "categories": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr"
+    ],
+    "values": [
+      124,
+      188,
+      203,
+      93
+    ],
+    "y_min": 75,
+    "y_max": 250,
+    "grid_step": 25,
+    "show_labels": true,
+    "truncated": true,
+    "thresholds": [
+      150,
+      175
+    ]
+  }
+}

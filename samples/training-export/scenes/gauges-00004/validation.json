@@ -1,0 +1,143 @@
+{
+  "variants": {
+    "0": [
+      {
+        "name": "needle_contrast",
+        "passed": true,
+        "detail": "dist=291"
+      },
+      {
+        "name": "LEVEL:cv_reading_matches",
+        "passed": true,
+        "detail": "cv=97 truth=97 err=1.42e-14 limit=1.25 score=1.00"
+      },
+      {
+        "name": "SPEED:cv_reading_matches",
+        "passed": true,
+        "detail": "cv=84.91 truth=85 err=0.0926 limit=3.12 score=1.00"
+      },
+      {
+        "name": "image_size",
+        "passed": true,
+        "detail": "1060x636"
+      },
+      {
+        "name": "text_legible_size",
+        "passed": true,
+        "detail": "smallest text 16px >= 10px"
+      },
+      {
+        "name": "deterministic_from_seed",
+        "passed": true,
+        "detail": "1781ca0611b869c0"
+      }
+    ]
+  },
+  "questions": {
+    "0": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "number"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "97.0"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "97.0 in [0, 100]"
+      },
+      {
+        "name": "tolerance_positive",
+        "passed": true,
+        "detail": "2.5"
+      }
+    ],
+    "1": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "boolean"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "True"
+      },
+      {
+        "name": "unambiguous_margin",
+        "passed": true,
+        "detail": "margin=2.4 required>=1"
+      }
+    ],
+    "2": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "number"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "165.0"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "165.0 in [0, 250]"
+      },
+      {
+        "name": "tolerance_positive",
+        "passed": true,
+        "detail": "6.25"
+      }
+    ],
+    "3": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "choice"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "'LEVEL'"
+      },
+      {
+        "name": "choices_valid",
+        "passed": true,
+        "detail": "['LEVEL', 'SPEED']"
+      },
+      {
+        "name": "unambiguous_margin",
+        "passed": true,
+        "detail": "margin=63 required>=8"
+      }
+    ],
+    "4": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "integer"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "1"
+      },
+      {
+        "name": "unambiguous_margin",
+        "passed": true,
+        "detail": "margin=2.4 required>=1"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "1 in [0, 2]"
+      }
+    ]
+  }
+}

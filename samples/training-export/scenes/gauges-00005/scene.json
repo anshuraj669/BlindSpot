@@ -1,0 +1,46 @@
+{
+  "scene_id": "gauges-00005",
+  "family": "gauges",
+  "family_version": "1",
+  "seed": 18023048144530557842,
+  "difficulty": {
+    "n_gauges": 2,
+    "tick_density": "low",
+    "scale": "unusual",
+    "sweep": 270,
+    "occlusion": "none",
+    "degradation": "high",
+    "rotation": 8
+  },
+  "scene": {
+    "sweep": 270,
+    "gauges": [
+      {
+        "label": "LEVEL",
+        "unit": "%",
+        "min": 0,
+        "max": 100,
+        "major_step": 10,
+        "minor_div": 2,
+        "minor_step": 5.0,
+        "redline": 80.0,
+        "value": 55.5,
+        "in_red": false,
+        "occluded": false
+      },
+      {
+        "label": "OIL PRESS",
+        "unit": "bar",
+        "min": 0,
+        "max": 16,
+        "major_step": 2,
+        "minor_div": 2,
+        "minor_step": 1.0,
+        "redline": 13.0,
+        "value": 14.2,
+        "in_red": true,
+        "occluded": false
+      }
+    ]
+  }
+}

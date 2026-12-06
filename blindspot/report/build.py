@@ -328,7 +328,7 @@ def _key_findings(image_runs: dict) -> list[str]:
             k, a = min(skills, key=lambda x: x[1]["acc"])
             bits.append(f'its hardest skill is <b>{_esc(_skill_label(k))}</b> at {_pct_ci(a)} over {a["n"]} questions')
         ab = r["abstention"]
-        if ab["unanswerable_n"] and ab["correctly_abstained"] is not None:
+        if ab["unanswerable_n"] >= 5 and ab["correctly_abstained"] is not None:
             guessed = 1 - ab["correctly_abstained"]
             bits.append(f'when the answer was hidden, it <b>guessed instead of saying “unknown” {guessed:.0%}</b> '
                         f'of the time ({ab["unanswerable_n"]} questions)')
@@ -370,9 +370,12 @@ def _deeper_findings(r: dict) -> list[str]:
         out.append(f'on <b>{sf["rate"]:.0%}</b> of questions drawn in two styles, it was right on one picture and '
                    f'wrong on the other ({sf["flipped"]} of {sf["items"]}), although the data was identical.')
     rb = r.get("robustness")
-    if rb and rb["n"] >= MIN_N:
-        out.append(f'rewording the question changed its answer <b>{rb["answer_changed"]:.0%}</b> of the time '
-                   f'({rb["n"]} questions).')
+    if rb and rb.get("compared", 0) >= MIN_N and rb.get("answer_changed") is not None:
+        line = (f'rewording the question changed its answer <b>{rb["answer_changed"]:.0%}</b> of the time '
+                f'({rb["compared"]} questions answered in every wording)')
+        if rb.get("format_lost", 0) >= 0.05:
+            line += f', and in {rb["format_lost"]:.0%} one wording got no usable answer at all'
+        out.append(line + ".")
     g = r.get("grounding")
     if g and g["located"] >= MIN_N and g["looked_right"] is not None:
         out.append(f'asked where it looked, it pointed at the right place <b>{g["looked_right"]:.0%}</b> of the time; '
@@ -381,6 +384,8 @@ def _deeper_findings(r: dict) -> list[str]:
     return out
 
 
+MIN_LINE_N = 5   # a model's line in a "where it breaks" chart needs >= 2 levels with this many questions
+
 AXIS_LABELS = {
     "rotation": "rotation (degrees)", "degradation": "blur, noise and glare", "tick_density": "tick marks per step",
     "n_gauges": "gauges on the panel", "n_items": "items", "n_rows": "table rows", "n_nodes": "nodes",
@@ -388,7 +393,19 @@ AXIS_LABELS = {
 }
 
 
-def _line_chart(title: str, levels: list[str], series: dict[str, list], w: int = 300, h: int = 170) -> str:
+def _model_colours(models) -> dict[str, str]:
+    """One colour per model, the same in every chart (baselines are drawn grey)."""
+    real = [m for m in models if m not in BASELINES]
+    return {m: PALETTE[i % len(PALETTE)] for i, m in enumerate(real)}
+
+
+def _merge_levels(have: list[str], new: list[str]) -> list[str]:
+    """Both lists are in easiest -> hardest order; keep that order, missing nothing."""
+    return new if set(have) <= set(new) else have + [lv for lv in new if lv not in have]
+
+
+def _line_chart(title: str, levels: list[str], series: dict[str, list], w: int = 300, h: int = 170,
+                colours: dict[str, str] | None = None) -> str:
     """Small line chart of accuracy (0-100%) across the levels of one difficulty setting, with 95% ranges."""
     left, right, top, bottom = 34, 12, 12, 30
     pw, ph = w - left - right, h - top - bottom
@@ -400,9 +417,13 @@ def _line_chart(title: str, levels: list[str], series: dict[str, list], w: int =
                    f'<text x="{left - 4}" y="{y(p):.1f}" class="tick" text-anchor="end" dominant-baseline="middle">'
                    f'{p:.0%}</text>')
     for i, lv in enumerate(levels):
-        out.append(f'<text x="{xs[i]:.1f}" y="{h - 10}" class="tick" text-anchor="middle">{_esc(lv)}</text>')
+        anchor = "start" if i == 0 and len(levels) > 1 else "end" if i == len(levels) - 1 and len(levels) > 1 else "middle"
+        x = xs[i] - 4 if anchor == "start" else xs[i] + 4 if anchor == "end" else xs[i]
+        out.append(f'<text x="{x:.1f}" y="{h - 10}" class="tick" text-anchor="{anchor}">{_esc(lv)}</text>')
     for si, (name, pts) in enumerate(series.items()):
-        colour = "#9aa1ab" if name in BASELINES else PALETTE[si % len(PALETTE)]
+        if name not in BASELINES and sum(1 for a in pts if a and a["n"] >= MIN_LINE_N) < 2:
+            continue   # too few questions per level to draw a trend for this model
+        colour = "#9aa1ab" if name in BASELINES else (colours or {}).get(name, PALETTE[si % len(PALETTE)])
         dash = ' stroke-dasharray="4 3"' if name in BASELINES else ""
         coords = [(xs[i], a) for i, a in enumerate(pts) if a]
         if len(coords) >= 2:
@@ -425,17 +446,19 @@ def _breaking_section(image_runs: dict) -> str:
         for bp in r.get("breaking_points", []):
             key = (bp["family"], bp["axis"])
             c = charts.setdefault(key, {"levels": bp["levels"], "series": {}, "drop": None})
+            c["levels"] = _merge_levels(c["levels"], bp["levels"])
             c["series"][r["model"]] = dict(zip(bp["levels"], bp["points"]))
             if r["model"] not in BASELINES and bp["drop"] is not None:
                 c["drop"] = max(c["drop"] if c["drop"] is not None else -9, bp["drop"])
     if not charts:
         return ""
+    colours = _model_colours(r["model"] for r in image_runs.values())
     ordered = sorted(charts.items(), key=lambda kv: -(kv[1]["drop"] if kv[1]["drop"] is not None else -9))
     html_charts = []
     for (fam, axis), c in ordered:
         series = {m: [pts.get(lv) for lv in c["levels"]] for m, pts in c["series"].items()}
         title = f"{_family_label(fam)}: {AXIS_LABELS.get(axis, axis.replace('_', ' '))}"
-        html_charts.append(_line_chart(title, c["levels"], series))
+        html_charts.append(_line_chart(title, c["levels"], series, colours=colours))
     top, rest = html_charts[:6], html_charts[6:]
     more = (f"<details><summary>{len(rest)} more difficulty settings</summary><div class=minis>{''.join(rest)}</div>"
             "</details>") if rest else ""
@@ -516,14 +539,18 @@ def _robustness_section(image_runs: dict) -> str:
         if not rb:
             continue
         accs = " / ".join(f"{rb['accuracy_by_wording'][s]:.0%}" for s in sorted(rb["accuracy_by_wording"]))
-        rows += (f"<tr><td>{_esc(r['model'])}</td><td>{rb['n']}</td><td>{accs}</td>"
-                 f"<td>{rb['answer_changed']:.0%}</td><td>{rb['verdict_changed']:.0%}</td></tr>")
+        changed = "–" if rb.get("answer_changed") is None else f"{rb['answer_changed']:.0%} of {rb['compared']}"
+        rows += (f"<tr><td>{_esc(r['model'])}</td><td>{rb['n']}</td><td>{accs}</td><td>{changed}</td>"
+                 f"<td>{rb.get('format_lost', 0):.0%}</td><td>{rb['verdict_changed']:.0%}</td></tr>")
     if not rows:
         return ""
     return ("<h2>Does the wording matter?</h2><p class=note>The same questions asked in three different wordings. "
-            "The picture and the right answer are identical, so a robust model gives the same answer each time.</p>"
+            "The picture and the right answer are identical, so a robust model gives the same answer each time. "
+            "<b>Answer changed</b> counts only questions where every wording got an answer, comparing meaning "
+            "(57 and 57.0 are the same); <b>lost the answer format</b> is how often one wording got no usable answer "
+            "at all while another did.</p>"
             "<table><tr><th>Model</th><th>Questions</th><th>Accuracy per wording</th><th>Answer changed</th>"
-            f"<th>Went from right to wrong (or back)</th></tr>{rows}</table>")
+            f"<th>Lost the answer format</th><th>Went from right to wrong (or back)</th></tr>{rows}</table>")
 
 
 def _grounding_section(image_runs: dict) -> str:
@@ -585,12 +612,14 @@ def build_summary(run_dir: Path, manifest: dict, metrics: dict, tasks: dict, out
     for r in image_runs.values():
         for bp in r.get("breaking_points", []):
             c = charts.setdefault((bp["family"], bp["axis"]), {"levels": bp["levels"], "series": {}, "drop": -9})
+            c["levels"] = _merge_levels(c["levels"], bp["levels"])
             c["series"][r["model"]] = dict(zip(bp["levels"], bp["points"]))
             if r["model"] not in BASELINES and bp["drop"] is not None:
                 c["drop"] = max(c["drop"], bp["drop"])
     top = sorted(charts.items(), key=lambda kv: -kv[1]["drop"])[:2]
     minis = "".join(_line_chart(f"{_family_label(f)}: {AXIS_LABELS.get(a, a.replace('_', ' '))}", c["levels"],
-                                {m: [p.get(lv) for lv in c["levels"]] for m, p in c["series"].items()})
+                                {m: [p.get(lv) for lv in c["levels"]] for m, p in c["series"].items()},
+                                colours=_model_colours(r["model"] for r in image_runs.values()))
                     for (f, a), c in top)
     fails = "".join(f'<div class=fail><img src="../{_esc(t["image"])}" alt="example"><div><b>{_esc(m)}</b> · '
                     f'{_esc(_family_label(t["family"]))}<br>{_esc(t["text"])}<br>Right: <span class=ok>'

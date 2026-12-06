@@ -1,0 +1,144 @@
+{
+  "scene_id": "tables-00001",
+  "family": "tables",
+  "family_version": "1",
+  "seed": 6018839407949757968,
+  "difficulty": {
+    "n_rows": 10,
+    "layout": "minimal",
+    "distractors": "none",
+    "redaction": "none",
+    "degradation": "high",
+    "rotation": 8
+  },
+  "scene": {
+    "doc_type": "PURCHASE ORDER",
+    "doc_number": "PO-86600",
+    "vendor": "Northwind Components",
+    "rows": [
+      {
+        "item": "Hose clamps",
+        "sku": "SKU-56592",
+        "unit": "pack",
+        "qty": 5,
+        "price": 252.5,
+        "total": 1262.5
+      },
+      {
+        "item": "Bearings",
+        "sku": "SKU-15170",
+        "unit": "m",
+        "qty": 43,
+        "price": 479.5,
+        "total": 20618.5
+      },
+      {
+        "item": "Copper wire",
+        "sku": "SKU-96335",
+        "unit": "pcs",
+        "qty": 18,
+        "price": 438.25,
+        "total": 7888.5
+      },
+      {
+        "item": "Ball valves",
+        "sku": "SKU-31463",
+        "unit": "pack",
+        "qty": 5,
+        "price": 816.0,
+        "total": 4080.0
+      },
+      {
+        "item": "Relays",
+        "sku": "SKU-23076",
+        "unit": "m",
+        "qty": 13,
+        "price": 720.75,
+        "total": 9369.75
+      },
+      {
+        "item": "Fuses",
+        "sku": "SKU-93635",
+        "unit": "set",
+        "qty": 16,
+        "price": 677.75,
+        "total": 10844.0
+      },
+      {
+        "item": "Cable ties",
+        "sku": "SKU-19926",
+        "unit": "box",
+        "qty": 14,
+        "price": 510.5,
+        "total": 7147.0
+      },
+      {
+        "item": "Silicone sealant",
+        "sku": "SKU-10097",
+        "unit": "set",
+        "qty": 2,
+        "price": 250.5,
+        "total": 501.0
+      },
+      {
+        "item": "Steel bolts",
+        "sku": "SKU-69769",
+        "unit": "pack",
+        "qty": 43,
+        "price": 685.0,
+        "total": 29455.0
+      },
+      {
+        "item": "Washers",
+        "sku": "SKU-51868",
+        "unit": "pack",
+        "qty": 47,
+        "price": 929.0,
+        "total": 43663.0
+      }
+    ],
+    "redacted_row": null,
+    "layout": "minimal",
+    "extra_columns": false,
+    "qty_thresholds": [
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      15,
+      17,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      44,
+      45,
+      46
+    ]
+  }
+}

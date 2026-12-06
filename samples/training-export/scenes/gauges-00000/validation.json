@@ -1,0 +1,175 @@
+{
+  "variants": {
+    "0": [
+      {
+        "name": "needle_contrast",
+        "passed": true,
+        "detail": "dist=326"
+      },
+      {
+        "name": "COOLANT:cv_reading_matches",
+        "passed": true,
+        "detail": "cv=55.17 truth=55 err=0.167 limit=2.5 score=1.00"
+      },
+      {
+        "name": "PRESSURE:cv_reading_matches",
+        "passed": true,
+        "detail": "cv=3.661 truth=3.66 err=0.00111 limit=0.05 score=1.00"
+      },
+      {
+        "name": "VOLTAGE:cv_reading_matches",
+        "passed": true,
+        "detail": "cv=105.4 truth=105.6 err=0.156 limit=1 score=1.00"
+      },
+      {
+        "name": "OIL PRESS:cv_reading_matches",
+        "passed": true,
+        "detail": "cv=165.4 truth=165.5 err=0.0556 limit=1.25 score=1.00"
+      },
+      {
+        "name": "image_size",
+        "passed": true,
+        "detail": "1130x1130"
+      },
+      {
+        "name": "text_legible_size",
+        "passed": true,
+        "detail": "smallest text 16px >= 10px"
+      },
+      {
+        "name": "deterministic_from_seed",
+        "passed": true,
+        "detail": "832587b049fbb7c8"
+      }
+    ]
+  },
+  "questions": {
+    "0": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "number"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "55.0"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "55.0 in [0, 300]"
+      },
+      {
+        "name": "tolerance_positive",
+        "passed": true,
+        "detail": "5.0"
+      }
+    ],
+    "1": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "boolean"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "False"
+      },
+      {
+        "name": "unambiguous_margin",
+        "passed": true,
+        "detail": "margin=19.7 required>=1"
+      }
+    ],
+    "2": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "number"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "94.4"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "94.4 in [0, 200]"
+      },
+      {
+        "name": "tolerance_positive",
+        "passed": true,
+        "detail": "2.0"
+      }
+    ],
+    "3": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "number"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "131.0"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "131.0 in [32.0, 572.0]"
+      },
+      {
+        "name": "tolerance_positive",
+        "passed": true,
+        "detail": "9.05"
+      }
+    ],
+    "4": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "choice"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "'OIL PRESS'"
+      },
+      {
+        "name": "choices_valid",
+        "passed": true,
+        "detail": "['COOLANT', 'OIL PRESS', 'PRESSURE', 'VOLTAGE']"
+      },
+      {
+        "name": "unambiguous_margin",
+        "passed": true,
+        "detail": "margin=29.9 required>=8"
+      }
+    ],
+    "5": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "integer"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "1"
+      },
+      {
+        "name": "unambiguous_margin",
+        "passed": true,
+        "detail": "margin=3.1 required>=1"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "1 in [0, 4]"
+      }
+    ]
+  }
+}

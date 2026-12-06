@@ -1,0 +1,116 @@
+{
+  "scene_id": "tables-00001",
+  "family": "tables",
+  "family_version": "1",
+  "seed": 447350841403007678,
+  "difficulty": {
+    "n_rows": 7,
+    "layout": "grid",
+    "distractors": "none",
+    "redaction": "none",
+    "degradation": "none",
+    "rotation": 0
+  },
+  "scene": {
+    "doc_type": "INVOICE",
+    "doc_number": "INV-56229",
+    "vendor": "Bluestone Hardware Co.",
+    "rows": [
+      {
+        "item": "Bearings",
+        "sku": "SKU-87961",
+        "unit": "pcs",
+        "qty": 43,
+        "price": 384.0,
+        "total": 16512.0
+      },
+      {
+        "item": "Fuses",
+        "sku": "SKU-43709",
+        "unit": "set",
+        "qty": 48,
+        "price": 267.0,
+        "total": 12816.0
+      },
+      {
+        "item": "Coil springs",
+        "sku": "SKU-78737",
+        "unit": "pcs",
+        "qty": 13,
+        "price": 702.25,
+        "total": 9129.25
+      },
+      {
+        "item": "Door hinges",
+        "sku": "SKU-99857",
+        "unit": "m",
+        "qty": 29,
+        "price": 213.25,
+        "total": 6184.25
+      },
+      {
+        "item": "Ball valves",
+        "sku": "SKU-73298",
+        "unit": "set",
+        "qty": 16,
+        "price": 870.75,
+        "total": 13932.0
+      },
+      {
+        "item": "Hex nuts",
+        "sku": "SKU-79879",
+        "unit": "m",
+        "qty": 8,
+        "price": 7.75,
+        "total": 62.0
+      },
+      {
+        "item": "Relays",
+        "sku": "SKU-26303",
+        "unit": "pcs",
+        "qty": 20,
+        "price": 620.25,
+        "total": 12405.0
+      }
+    ],
+    "redacted_row": null,
+    "layout": "grid",
+    "extra_columns": false,
+    "qty_thresholds": [
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      17,
+      18,
+      19,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      44,
+      45,
+      46,
+      47
+    ]
+  }
+}

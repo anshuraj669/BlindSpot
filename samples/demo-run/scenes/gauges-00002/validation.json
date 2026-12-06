@@ -1,0 +1,143 @@
+{
+  "variants": {
+    "0": [
+      {
+        "name": "needle_contrast",
+        "passed": true,
+        "detail": "dist=405"
+      },
+      {
+        "name": "OIL PRESS:cv_reading_matches",
+        "passed": true,
+        "detail": "cv=81.3 truth=81.4 err=0.0963 limit=0.5 score=1.00"
+      },
+      {
+        "name": "image_size",
+        "passed": true,
+        "detail": "566x566"
+      },
+      {
+        "name": "text_legible_size",
+        "passed": true,
+        "detail": "smallest text 16px >= 10px"
+      },
+      {
+        "name": "deterministic_from_seed",
+        "passed": true,
+        "detail": "7146259cc474880a"
+      }
+    ],
+    "1": [
+      {
+        "name": "needle_contrast",
+        "passed": true,
+        "detail": "dist=303"
+      },
+      {
+        "name": "OIL PRESS:cv_reading_matches",
+        "passed": true,
+        "detail": "cv=81.42 truth=81.4 err=0.0222 limit=0.5 score=1.00"
+      },
+      {
+        "name": "image_size",
+        "passed": true,
+        "detail": "566x566"
+      },
+      {
+        "name": "text_legible_size",
+        "passed": true,
+        "detail": "smallest text 16px >= 10px"
+      },
+      {
+        "name": "deterministic_from_seed",
+        "passed": true,
+        "detail": "20c293159873e7c9"
+      }
+    ]
+  },
+  "questions": {
+    "0": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "number"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "81.4"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "81.4 in [0, 160]"
+      },
+      {
+        "name": "tolerance_positive",
+        "passed": true,
+        "detail": "1.0"
+      }
+    ],
+    "1": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "boolean"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "False"
+      },
+      {
+        "name": "unambiguous_margin",
+        "passed": true,
+        "detail": "margin=25.3 required>=1"
+      }
+    ],
+    "2": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "number"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "78.6"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "78.6 in [0, 160]"
+      },
+      {
+        "name": "tolerance_positive",
+        "passed": true,
+        "detail": "1.0"
+      }
+    ],
+    "3": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "number"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "5.6123"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "5.6123 in [0.0, 11.031616]"
+      },
+      {
+        "name": "tolerance_positive",
+        "passed": true,
+        "detail": "0.118948"
+      }
+    ]
+  }
+}

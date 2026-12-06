@@ -1,0 +1,96 @@
+{
+  "variants": {
+    "0": [
+      {
+        "name": "cv_links_present",
+        "passed": true,
+        "detail": "13 links traced"
+      },
+      {
+        "name": "cv_no_phantom_links",
+        "passed": true,
+        "detail": "no unexpected lines"
+      },
+      {
+        "name": "cv_arrow_directions",
+        "passed": true,
+        "detail": "all arrowheads at target"
+      },
+      {
+        "name": "image_size",
+        "passed": true,
+        "detail": "1132x858"
+      },
+      {
+        "name": "text_legible_size",
+        "passed": true,
+        "detail": "smallest text 17px >= 10px"
+      },
+      {
+        "name": "deterministic_from_seed",
+        "passed": true,
+        "detail": "2cb610ef33322761"
+      }
+    ]
+  },
+  "questions": {
+    "0": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "integer"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "1"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "1 in [0, 11]"
+      }
+    ],
+    "1": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "boolean"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "False"
+      }
+    ],
+    "2": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "integer"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "2"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "2 in [1, 11]"
+      }
+    ],
+    "3": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "boolean"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "True"
+      }
+    ]
+  }
+}

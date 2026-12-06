@@ -1,0 +1,72 @@
+{
+  "scene_id": "gauges-00001",
+  "family": "gauges",
+  "family_version": "1",
+  "seed": 4327151135805534166,
+  "difficulty": {
+    "n_gauges": 4,
+    "tick_density": "medium",
+    "scale": "simple",
+    "sweep": 180,
+    "occlusion": "none",
+    "degradation": "low",
+    "rotation": 8
+  },
+  "scene": {
+    "sweep": 180,
+    "gauges": [
+      {
+        "label": "OIL PRESS",
+        "unit": "bar",
+        "min": 0,
+        "max": 160,
+        "major_step": 20,
+        "minor_div": 4,
+        "minor_step": 5.0,
+        "redline": 125.0,
+        "value": 73.5,
+        "in_red": false,
+        "occluded": false
+      },
+      {
+        "label": "TEMP",
+        "unit": "\u00b0F",
+        "min": 0,
+        "max": 200,
+        "major_step": 20,
+        "minor_div": 5,
+        "minor_step": 4.0,
+        "redline": 164.0,
+        "value": 111.2,
+        "in_red": false,
+        "occluded": false
+      },
+      {
+        "label": "VOLTAGE",
+        "unit": "V",
+        "min": 0,
+        "max": 100,
+        "major_step": 10,
+        "minor_div": 4,
+        "minor_step": 2.5,
+        "redline": 72.5,
+        "value": 10.5,
+        "in_red": false,
+        "occluded": false
+      },
+      {
+        "label": "SPEED",
+        "unit": "rpm x100",
+        "min": 0,
+        "max": 160,
+        "major_step": 20,
+        "minor_div": 5,
+        "minor_step": 4.0,
+        "redline": 128.0,
+        "value": 144.0,
+        "in_red": true,
+        "occluded": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "variants": {
+    "0": [
+      {
+        "name": "cv_values_match",
+        "passed": true,
+        "detail": "max error 0.0739 <= 0.625"
+      },
+      {
+        "name": "image_size",
+        "passed": true,
+        "detail": "976x720"
+      },
+      {
+        "name": "text_legible_size",
+        "passed": true,
+        "detail": "smallest text 14px >= 10px"
+      },
+      {
+        "name": "deterministic_from_seed",
+        "passed": true,
+        "detail": "9ad19c423ddb51b0"
+      }
+    ],
+    "1": [
+      {
+        "name": "cv_values_match",
+        "passed": true,
+        "detail": "max error 0.0739 <= 0.625"
+      },
+      {
+        "name": "image_size",
+        "passed": true,
+        "detail": "976x720"
+      },
+      {
+        "name": "text_legible_size",
+        "passed": true,
+        "detail": "smallest text 14px >= 10px"
+      },
+      {
+        "name": "deterministic_from_seed",
+        "passed": true,
+        "detail": "56392874dfb017e3"
+      }
+    ]
+  },
+  "questions": {
+    "0": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "number"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "54"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "54 in [30, 65]"
+      },
+      {
+        "name": "tolerance_positive",
+        "passed": true,
+        "detail": "1.25"
+      }
+    ],
+    "1": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "choice"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "'Mar'"
+      },
+      {
+        "name": "choices_valid",
+        "passed": true,
+        "detail": "['Jan', 'Feb', 'Mar', 'Apr']"
+      },
+      {
+        "name": "unambiguous_margin",
+        "passed": true,
+        "detail": "margin=0.8 required>=0.5"
+      }
+    ],
+    "2": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "choice"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "'Apr'"
+      },
+      {
+        "name": "choices_valid",
+        "passed": true,
+        "detail": "['Jan', 'Feb', 'Mar', 'Apr']"
+      },
+      {
+        "name": "unambiguous_margin",
+        "passed": true,
+        "detail": "margin=1.8 required>=0.5"
+      }
+    ],
+    "3": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "number"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "14"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "14 in [0, 35]"
+      },
+      {
+        "name": "tolerance_positive",
+        "passed": true,
+        "detail": "2.5"
+      }
+    ],
+    "4": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "integer"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "3"
+      },
+      {
+        "name": "unambiguous_margin",
+        "passed": true,
+        "detail": "margin=0.8 required>=0.3"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "3 in [0, 4]"
+      }
+    ]
+  }
+}

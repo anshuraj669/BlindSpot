@@ -1,0 +1,47 @@
+{
+  "scene_id": "receipts-00001",
+  "family": "receipts",
+  "family_version": "1",
+  "seed": 10257986968231929936,
+  "difficulty": {
+    "n_items": 3,
+    "print_quality": "faded",
+    "stamp_position": "margin",
+    "damage": "none",
+    "degradation": "low",
+    "rotation": 20
+  },
+  "scene": {
+    "store": "OFFICE DEPOT 24",
+    "date": "2026-10-02",
+    "time": "14:13",
+    "items": [
+      {
+        "name": "Tape roll",
+        "qty": 1,
+        "unit": 9.61,
+        "amount": 9.61
+      },
+      {
+        "name": "Eggs x12",
+        "qty": 1,
+        "unit": 12.83,
+        "amount": 12.83
+      },
+      {
+        "name": "Orange juice",
+        "qty": 3,
+        "unit": 24.12,
+        "amount": 72.36
+      }
+    ],
+    "subtotal": 94.8,
+    "tax_rate": 12,
+    "tax": 11.38,
+    "total": 106.18,
+    "paid": false,
+    "print_quality": "faded",
+    "stamp_position": "margin",
+    "stained": false
+  }
+}

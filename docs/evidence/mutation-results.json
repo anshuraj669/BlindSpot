@@ -1,0 +1,215 @@
+{
+  "rows": [
+    {
+      "family": "charts",
+      "mutant": "one value off by 3 grid steps",
+      "applied": 30,
+      "killed": 30,
+      "survivors": []
+    },
+    {
+      "family": "charts",
+      "mutant": "two values swapped",
+      "applied": 30,
+      "killed": 30,
+      "survivors": []
+    },
+    {
+      "family": "diagrams",
+      "mutant": "link missing",
+      "applied": 30,
+      "killed": 30,
+      "survivors": []
+    },
+    {
+      "family": "diagrams",
+      "mutant": "extra link drawn",
+      "applied": 30,
+      "killed": 30,
+      "survivors": []
+    },
+    {
+      "family": "diagrams",
+      "mutant": "arrow drawn backwards",
+      "applied": 18,
+      "killed": 18,
+      "survivors": []
+    },
+    {
+      "family": "gauges",
+      "mutant": "needle moved by 15% of the scale",
+      "applied": 29,
+      "killed": 29,
+      "survivors": []
+    },
+    {
+      "family": "gauges",
+      "mutant": "hidden needle drawn visible",
+      "applied": 7,
+      "killed": 7,
+      "survivors": []
+    },
+    {
+      "family": "gridmaps",
+      "mutant": "floor/rack cell flipped",
+      "applied": 30,
+      "killed": 30,
+      "survivors": []
+    },
+    {
+      "family": "gridmaps",
+      "mutant": "robot drawn in the wrong cell",
+      "applied": 30,
+      "killed": 30,
+      "survivors": []
+    },
+    {
+      "family": "receipts",
+      "mutant": "PAID stamp flipped",
+      "applied": 30,
+      "killed": 30,
+      "survivors": []
+    },
+    {
+      "family": "receipts",
+      "mutant": "coffee stain not drawn",
+      "applied": 8,
+      "killed": 8,
+      "survivors": []
+    },
+    {
+      "family": "receipts",
+      "mutant": "a line amount printed wrong (known gap: no OCR)",
+      "applied": 30,
+      "killed": 0,
+      "survivors": [
+        "receipts#0",
+        "receipts#1",
+        "receipts#2",
+        "receipts#3",
+        "receipts#4",
+        "receipts#5",
+        "receipts#6",
+        "receipts#7",
+        "receipts#8",
+        "receipts#9",
+        "receipts#10",
+        "receipts#11",
+        "receipts#12",
+        "receipts#13",
+        "receipts#14",
+        "receipts#15",
+        "receipts#16",
+        "receipts#17",
+        "receipts#18",
+        "receipts#19",
+        "receipts#20",
+        "receipts#21",
+        "receipts#22",
+        "receipts#23",
+        "receipts#24",
+        "receipts#25",
+        "receipts#26",
+        "receipts#27",
+        "receipts#28",
+        "receipts#29"
+      ]
+    },
+    {
+      "family": "shelves",
+      "mutant": "wrong product in a slot",
+      "applied": 30,
+      "killed": 30,
+      "survivors": []
+    },
+    {
+      "family": "shelves",
+      "mutant": "promo sign not drawn",
+      "applied": 4,
+      "killed": 4,
+      "survivors": []
+    },
+    {
+      "family": "tables",
+      "mutant": "a table cell left empty",
+      "applied": 30,
+      "killed": 30,
+      "survivors": []
+    },
+    {
+      "family": "tables",
+      "mutant": "a price printed wrong (known gap: no OCR)",
+      "applied": 30,
+      "killed": 0,
+      "survivors": [
+        "tables#0",
+        "tables#1",
+        "tables#2",
+        "tables#3",
+        "tables#4",
+        "tables#5",
+        "tables#6",
+        "tables#7",
+        "tables#8",
+        "tables#9",
+        "tables#10",
+        "tables#11",
+        "tables#12",
+        "tables#13",
+        "tables#14",
+        "tables#15",
+        "tables#16",
+        "tables#17",
+        "tables#18",
+        "tables#19",
+        "tables#20",
+        "tables#21",
+        "tables#22",
+        "tables#23",
+        "tables#24",
+        "tables#25",
+        "tables#26",
+        "tables#27",
+        "tables#28",
+        "tables#29"
+      ]
+    },
+    {
+      "family": "tables",
+      "mutant": "redacted cell left readable",
+      "applied": 3,
+      "killed": 3,
+      "survivors": []
+    }
+  ],
+  "clean": {
+    "charts": [
+      30,
+      30
+    ],
+    "diagrams": [
+      30,
+      30
+    ],
+    "gauges": [
+      30,
+      30
+    ],
+    "gridmaps": [
+      30,
+      30
+    ],
+    "receipts": [
+      30,
+      30
+    ],
+    "shelves": [
+      30,
+      30
+    ],
+    "tables": [
+      30,
+      30
+    ]
+  }
+}

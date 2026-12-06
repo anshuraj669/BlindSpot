@@ -1,0 +1,53 @@
+{
+  "model": "ollama:qwen2.5vl:7b",
+  "source_run": "runs/blindspot-demo",
+  "seed": 1968873687,
+  "examples": 119,
+  "failures_by_family": {
+    "charts": {
+      "count_above": 1,
+      "read_value": 2,
+      "ratio_twice": 2
+    },
+    "diagrams": {
+      "degree": 1,
+      "adjacent": 6,
+      "hops": 3,
+      "hub": 3,
+      "reachable": 4
+    },
+    "gauges": {
+      "read_value": 5,
+      "in_red_zone": 6,
+      "headroom": 6,
+      "unit_conversion": 4,
+      "count_in_red": 2
+    },
+    "gridmaps": {
+      "shortest_path": 2,
+      "reachable": 4,
+      "count_racks_row": 4,
+      "cell_is_rack": 6,
+      "nearest_dock": 1
+    },
+    "receipts": {
+      "count_items": 3,
+      "most_expensive": 1,
+      "read_tax": 1,
+      "paid_stamp": 4
+    },
+    "shelves": {
+      "count_empty_shelf": 5,
+      "count_product_total": 6,
+      "product_present": 6,
+      "count_product_shelf": 4,
+      "most_common_product": 2,
+      "most_empty_shelf": 2
+    },
+    "tables": {
+      "sum_totals": 6,
+      "lookup_price": 2,
+      "count_qty_above": 2
+    }
+  }
+}

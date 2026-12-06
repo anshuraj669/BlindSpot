@@ -1,0 +1,49 @@
+{
+  "scene_id": "charts-00001",
+  "family": "charts",
+  "family_version": "1",
+  "seed": 6505142298232459553,
+  "difficulty": {
+    "chart_type": "line",
+    "n_items": 9,
+    "annotations": "labels",
+    "axis": "zero",
+    "degradation": "high",
+    "rotation": 20
+  },
+  "scene": {
+    "chart_type": "line",
+    "title": "Average order value",
+    "y_label": "Order value ($)",
+    "categories": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep"
+    ],
+    "values": [
+      115,
+      62,
+      20,
+      84,
+      53,
+      38,
+      58,
+      93,
+      33
+    ],
+    "y_min": 0,
+    "y_max": 125,
+    "grid_step": 25,
+    "show_labels": true,
+    "truncated": false,
+    "thresholds": [
+      75
+    ]
+  }
+}

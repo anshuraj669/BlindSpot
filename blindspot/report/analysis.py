@@ -142,9 +142,28 @@ def style_flips(scored: list[dict], limit: int = 12) -> dict:
             "rate": round(len(flips) / len(multi), 4) if multi else None, "examples": examples}
 
 
+def _canon(r: dict) -> str | None:
+    """An answer reduced to its meaning: numbers as numbers, yes/no as yes/no, words normalised."""
+    p = r.get("parsed")
+    if p is None:
+        return None
+    t = r["task"]["answer_type"] if "task" in r else None
+    if r.get("abstained"):
+        return "unknown"
+    if t in ("number", "integer"):
+        v = _parse_number(p)
+        return None if v is None else f"{v:g}"
+    w = _norm(p)
+    if t == "boolean":
+        w = w.split(" ")[0]
+        return {"true": "yes", "y": "yes", "false": "no", "n": "no"}.get(w, w)
+    return w
+
+
 def robustness(base: dict[str, dict], styles: dict[int, dict[str, dict]]) -> dict | None:
     """base / styles[s]: task_id -> scored record. Compares answers to the same question asked in
-    other words, on tasks every wording answered."""
+    other words. answer_changed: where every wording gave an answer, how often the answers differ
+    in meaning. format_lost: how often some wording got no usable answer while another did."""
     if not styles:
         return None
     common = set(base)
@@ -153,15 +172,19 @@ def robustness(base: dict[str, dict], styles: dict[int, dict[str, dict]]) -> dic
     if not common:
         return None
     every = {0: base, **styles}
-    changed = flipped = 0
+    changed = compared = lost = flipped = 0
     for tid in common:
-        answers = {_norm(str(every[s][tid].get("parsed"))) for s in every}
-        verdicts = {bool(every[s][tid]["correct"]) for s in every}
-        changed += len(answers) > 1
-        flipped += len(verdicts) > 1
+        answers = [_canon(every[s][tid]) for s in every]
+        flipped += len({bool(every[s][tid]["correct"]) for s in every}) > 1
+        if all(a is not None for a in answers):
+            compared += 1
+            changed += len(set(answers)) > 1
+        elif any(a is not None for a in answers):
+            lost += 1
     acc = {s: round(sum(bool(every[s][t]["correct"]) for t in common) / len(common), 4) for s in every}
-    return {"n": len(common), "accuracy_by_wording": acc, "answer_changed": round(changed / len(common), 4),
-            "verdict_changed": round(flipped / len(common), 4)}
+    return {"n": len(common), "accuracy_by_wording": acc, "compared": compared,
+            "answer_changed": round(changed / compared, 4) if compared else None,
+            "format_lost": round(lost / len(common), 4), "verdict_changed": round(flipped / len(common), 4)}
 
 
 def grounding(recs: list[dict]) -> dict | None:

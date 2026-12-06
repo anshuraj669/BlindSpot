@@ -1,0 +1,61 @@
+{
+  "scene_id": "shelves-00001",
+  "family": "shelves",
+  "family_version": "1",
+  "seed": 4144783549277405861,
+  "difficulty": {
+    "n_shelves": 2,
+    "slots": 12,
+    "n_products": 5,
+    "occlusion": "one",
+    "degradation": "low",
+    "rotation": 8
+  },
+  "scene": {
+    "products": [
+      "cereal",
+      "cola",
+      "soup",
+      "tea",
+      "water"
+    ],
+    "shelves": [
+      [
+        "cereal",
+        "cereal",
+        null,
+        "tea",
+        "water",
+        "cereal",
+        "cereal",
+        "cereal",
+        "soup",
+        "soup",
+        "soup",
+        "soup"
+      ],
+      [
+        "tea",
+        "tea",
+        "soup",
+        "soup",
+        "cola",
+        "cola",
+        null,
+        null,
+        "soup",
+        null,
+        "soup",
+        "cola"
+      ]
+    ],
+    "cover": {
+      "shelf": 0,
+      "slots": [
+        3,
+        4,
+        5
+      ]
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "variants": {
+    "0": [
+      {
+        "name": "lines_have_text",
+        "passed": true,
+        "detail": "every printed line contains ink"
+      },
+      {
+        "name": "stamp_matches_scene",
+        "passed": true,
+        "detail": "0 stamp-red samples, paid=False"
+      },
+      {
+        "name": "stain_hides_total",
+        "passed": true,
+        "detail": "n/a"
+      },
+      {
+        "name": "image_size",
+        "passed": true,
+        "detail": "506x626"
+      },
+      {
+        "name": "text_legible_size",
+        "passed": true,
+        "detail": "smallest text 13px >= 10px"
+      },
+      {
+        "name": "deterministic_from_seed",
+        "passed": true,
+        "detail": "e50e5d5b27389e05"
+      }
+    ]
+  },
+  "questions": {
+    "0": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "number"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "81.55"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "81.55 in [0, 1000]"
+      },
+      {
+        "name": "tolerance_positive",
+        "passed": true,
+        "detail": "0.01"
+      }
+    ],
+    "1": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "number"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "49.62"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "49.62 in [0, 1000]"
+      },
+      {
+        "name": "tolerance_positive",
+        "passed": true,
+        "detail": "0.01"
+      }
+    ],
+    "2": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "integer"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "3"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "3 in [0, 12]"
+      }
+    ],
+    "3": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "choice"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "'Milk 1L'"
+      },
+      {
+        "name": "choices_valid",
+        "passed": true,
+        "detail": "['Batteries AA', 'Apples', 'Milk 1L']"
+      },
+      {
+        "name": "unambiguous_margin",
+        "passed": true,
+        "detail": "margin=27.6 required>=1"
+      }
+    ],
+    "4": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "number"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "6.04"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "6.04 in [0, 200]"
+      },
+      {
+        "name": "tolerance_positive",
+        "passed": true,
+        "detail": "0.01"
+      }
+    ],
+    "5": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "boolean"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "False"
+      }
+    ]
+  }
+}

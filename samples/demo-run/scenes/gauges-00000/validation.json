@@ -1,0 +1,197 @@
+{
+  "variants": {
+    "0": [
+      {
+        "name": "needle_contrast",
+        "passed": true,
+        "detail": "dist=314"
+      },
+      {
+        "name": "PRESSURE:cv_reading_matches",
+        "passed": true,
+        "detail": "cv=33.04 truth=33 err=0.0444 limit=2.5 score=1.00"
+      },
+      {
+        "name": "TEMP:cv_reading_matches",
+        "passed": true,
+        "detail": "cv=49.95 truth=50 err=0.0519 limit=2.5 score=1.00"
+      },
+      {
+        "name": "image_size",
+        "passed": true,
+        "detail": "1060x636"
+      },
+      {
+        "name": "text_legible_size",
+        "passed": true,
+        "detail": "smallest text 16px >= 10px"
+      },
+      {
+        "name": "deterministic_from_seed",
+        "passed": true,
+        "detail": "6d64b5c11e244339"
+      }
+    ],
+    "1": [
+      {
+        "name": "needle_contrast",
+        "passed": true,
+        "detail": "dist=314"
+      },
+      {
+        "name": "PRESSURE:cv_reading_matches",
+        "passed": true,
+        "detail": "cv=32.99 truth=33 err=0.00741 limit=2.5 score=1.00"
+      },
+      {
+        "name": "TEMP:cv_reading_matches",
+        "passed": true,
+        "detail": "cv=50.1 truth=50 err=0.104 limit=2.5 score=1.00"
+      },
+      {
+        "name": "image_size",
+        "passed": true,
+        "detail": "1060x636"
+      },
+      {
+        "name": "text_legible_size",
+        "passed": true,
+        "detail": "smallest text 16px >= 10px"
+      },
+      {
+        "name": "deterministic_from_seed",
+        "passed": true,
+        "detail": "6f0ae7cc1e3d0db2"
+      }
+    ]
+  },
+  "questions": {
+    "0": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "number"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "33.0"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "33.0 in [-20, 120]"
+      },
+      {
+        "name": "tolerance_positive",
+        "passed": true,
+        "detail": "5.0"
+      }
+    ],
+    "1": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "boolean"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "False"
+      },
+      {
+        "name": "unambiguous_margin",
+        "passed": true,
+        "detail": "margin=5 required>=1"
+      }
+    ],
+    "2": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "number"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "87.0"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "87.0 in [0, 140]"
+      },
+      {
+        "name": "tolerance_positive",
+        "passed": true,
+        "detail": "5.0"
+      }
+    ],
+    "3": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "number"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "122.0"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "122.0 in [-4.0, 248.0]"
+      },
+      {
+        "name": "tolerance_positive",
+        "passed": true,
+        "detail": "9.05"
+      }
+    ],
+    "4": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "choice"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "'TEMP'"
+      },
+      {
+        "name": "choices_valid",
+        "passed": true,
+        "detail": "['PRESSURE', 'TEMP']"
+      },
+      {
+        "name": "unambiguous_margin",
+        "passed": true,
+        "detail": "margin=12.1 required>=8"
+      }
+    ],
+    "5": [
+      {
+        "name": "answer_type_known",
+        "passed": true,
+        "detail": "integer"
+      },
+      {
+        "name": "answer_well_formed",
+        "passed": true,
+        "detail": "0"
+      },
+      {
+        "name": "unambiguous_margin",
+        "passed": true,
+        "detail": "margin=5 required>=1"
+      },
+      {
+        "name": "answer_in_domain",
+        "passed": true,
+        "detail": "0 in [0, 2]"
+      }
+    ]
+  }
+}

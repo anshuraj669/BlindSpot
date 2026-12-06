@@ -1,0 +1,115 @@
+{
+  "scene_id": "tables-00003",
+  "family": "tables",
+  "family_version": "1",
+  "seed": 12208903107775603501,
+  "difficulty": {
+    "n_rows": 7,
+    "layout": "grid",
+    "distractors": "none",
+    "redaction": "none",
+    "degradation": "none",
+    "rotation": 0
+  },
+  "scene": {
+    "doc_type": "INVOICE",
+    "doc_number": "INV-52321",
+    "vendor": "Meridian Parts Ltd.",
+    "rows": [
+      {
+        "item": "Coil springs",
+        "sku": "SKU-38744",
+        "unit": "pcs",
+        "qty": 8,
+        "price": 576.5,
+        "total": 4612.0
+      },
+      {
+        "item": "Air filters",
+        "sku": "SKU-80102",
+        "unit": "pack",
+        "qty": 5,
+        "price": 642.0,
+        "total": 3210.0
+      },
+      {
+        "item": "Rubber gaskets",
+        "sku": "SKU-80867",
+        "unit": "m",
+        "qty": 15,
+        "price": 880.25,
+        "total": 13203.75
+      },
+      {
+        "item": "Wall brackets",
+        "sku": "SKU-64580",
+        "unit": "pcs",
+        "qty": 16,
+        "price": 350.0,
+        "total": 5600.0
+      },
+      {
+        "item": "Steel bolts",
+        "sku": "SKU-77366",
+        "unit": "box",
+        "qty": 5,
+        "price": 803.25,
+        "total": 4016.25
+      },
+      {
+        "item": "Ball valves",
+        "sku": "SKU-50701",
+        "unit": "pack",
+        "qty": 43,
+        "price": 640.0,
+        "total": 27520.0
+      },
+      {
+        "item": "Cable ties",
+        "sku": "SKU-41359",
+        "unit": "pcs",
+        "qty": 27,
+        "price": 952.25,
+        "total": 25710.75
+      }
+    ],
+    "redacted_row": null,
+    "layout": "grid",
+    "extra_columns": false,
+    "qty_thresholds": [
+      6,
+      7,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42
+    ]
+  }
+}

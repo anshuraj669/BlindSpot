@@ -1,0 +1,83 @@
+{
+  "scene_id": "receipts-00000",
+  "family": "receipts",
+  "family_version": "1",
+  "seed": 8600866283935714969,
+  "difficulty": {
+    "n_items": 9,
+    "print_quality": "clean",
+    "stamp_position": "over_text",
+    "damage": "none",
+    "degradation": "none",
+    "rotation": 0
+  },
+  "scene": {
+    "store": "BLUE DOOR CAFE",
+    "date": "2026-03-06",
+    "time": "16:43",
+    "items": [
+      {
+        "name": "Water 6pk",
+        "qty": 2,
+        "unit": 8.66,
+        "amount": 17.32
+      },
+      {
+        "name": "Notebook",
+        "qty": 1,
+        "unit": 2.62,
+        "amount": 2.62
+      },
+      {
+        "name": "Printer paper",
+        "qty": 1,
+        "unit": 15.21,
+        "amount": 15.21
+      },
+      {
+        "name": "Paper towels",
+        "qty": 1,
+        "unit": 3.87,
+        "amount": 3.87
+      },
+      {
+        "name": "Batteries AA",
+        "qty": 2,
+        "unit": 4.56,
+        "amount": 9.12
+      },
+      {
+        "name": "Soap",
+        "qty": 2,
+        "unit": 13.06,
+        "amount": 26.12
+      },
+      {
+        "name": "Bananas",
+        "qty": 1,
+        "unit": 12.83,
+        "amount": 12.83
+      },
+      {
+        "name": "Coffee beans",
+        "qty": 3,
+        "unit": 20.91,
+        "amount": 62.73
+      },
+      {
+        "name": "Cheese",
+        "qty": 2,
+        "unit": 20.31,
+        "amount": 40.62
+      }
+    ],
+    "subtotal": 190.44,
+    "tax_rate": 10,
+    "tax": 19.04,
+    "total": 209.48,
+    "paid": true,
+    "print_quality": "clean",
+    "stamp_position": "over_text",
+    "stained": false
+  }
+}

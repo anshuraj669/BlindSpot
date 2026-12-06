@@ -18,6 +18,16 @@ new training data.
 * **Show it**: a browser UI with live progress, a human-vs-model challenge mode, a leaderboard across runs and a
   one-page PDF summary.
 
+Built by **Team Hello**.
+
+| Submission material | Where |
+|---|---|
+| Findings on model strengths and weaknesses | [docs/FINDINGS.md](docs/FINDINGS.md) |
+| Validation evidence: test log, generation metrics, mutation testing, failure cases and fixes | [docs/VALIDATION.md](docs/VALIDATION.md), raw logs in [docs/evidence/](docs/evidence/) |
+| Technical explanation: design decisions, assumptions, reused components, model choices, variation strategy | [docs/TECHNICAL.md](docs/TECHNICAL.md) |
+| Sample outputs: a 224-task package evaluated by free models, with its report, and exported training data | [samples/](samples/) (open `samples/demo-run/report/index.html`) |
+| Run it in Docker | [below](#run-it-in-docker) |
+
 ## Picture types ("families")
 
 | Family | Real-world use | Skills tested | Pixel verifier |
@@ -82,6 +92,21 @@ ollama pull qwen2.5vl:7b
 blindspot compare runs/free -n 30          # all free models, all checks, one report
 blindspot report runs/free --pdf           # plus a one-page PDF summary (needs Chrome/Chromium)
 ```
+
+## Run it in Docker
+
+No Python setup needed; the offline demo, tests and mutation test need no API key.
+
+```bash
+docker build -t blindspot .
+docker run --rm -v "$PWD/runs:/app/runs" blindspot                 # offline demo -> runs/demo/report/index.html
+docker run --rm blindspot pytest -q                                # 89 tests
+docker run --rm blindspot blindspot mutate -n 20                   # mutation test of the verifiers
+docker run --rm -p 8000:8000 -v "$PWD/runs:/app/runs" blindspot blindspot ui --host 0.0.0.0   # http://localhost:8000
+```
+
+With models: pass keys with `--env-file .env` (e.g. `blindspot eval runs/demo --model gemini`), and reach an
+Ollama server on the host with `--add-host=host.docker.internal:host-gateway -e OLLAMA_HOST=http://host.docker.internal:11434`.
 
 ## The web UI
 
@@ -221,6 +246,7 @@ types it failed, in proportion to how often it failed them. Every scene passes t
 | `blindspot leaderboard [ROOT]` | rank every model across every run |
 | `blindspot demo [--out RUN]` | offline end-to-end demo with the baselines |
 | `blindspot ui [--port P]` | browser UI: evaluation studio, challenge mode, leaderboard |
+| `blindspot mutate [-n N]` | mutation test: deliberately broken renderers must fail the pixel verifiers |
 | `pytest -q` | test suite (offline, no keys needed) |
 
 ## Output: a task package

@@ -1,0 +1,39 @@
+{
+  "scene_id": "charts-00001",
+  "family": "charts",
+  "family_version": "1",
+  "seed": 8482283383536974355,
+  "difficulty": {
+    "chart_type": "line",
+    "n_items": 4,
+    "annotations": "labels",
+    "axis": "truncated",
+    "degradation": "none",
+    "rotation": 8
+  },
+  "scene": {
+    "chart_type": "line",
+    "title": "Average order value",
+    "y_label": "Order value ($)",
+    "categories": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr"
+    ],
+    "values": [
+      54,
+      55,
+      59,
+      45
+    ],
+    "y_min": 30,
+    "y_max": 65,
+    "grid_step": 5,
+    "show_labels": true,
+    "truncated": true,
+    "thresholds": [
+      50
+    ]
+  }
+}
